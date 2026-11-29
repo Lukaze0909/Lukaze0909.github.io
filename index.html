@@ -90,6 +90,10 @@ body{overflow:hidden}
 .btns a.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 blockquote{margin:14px 0;padding:12px 16px;border-left:3px solid var(--acc);background:var(--paper);border-radius:0 10px 10px 0;font-size:14px}
 .note-s{font-size:12.5px;color:var(--soft)}
+.gal img{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(10,9,8,.72);cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:min(600px,84vw);max-height:62vh;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5);background:#fff}
 
 /* the robot */
 .bot{position:absolute;left:-168px;bottom:-40px;width:190px;height:190px;z-index:4}
@@ -167,13 +171,13 @@ footer{flex:none;text-align:center;color:var(--chalk-soft);font-size:12px}
           <nav class="side" id="side">
             <div class="grp" style="margin-top:2px">Things I built</div>
             <button class="item" data-id="stackchan"><img src="img/stackchan.jpg" style="object-position:50% 80%" alt=""><span><b>Claude-powered desk robot</b><small><span class="hl">ESP32</span> · my own Jarvis</small></span></button>
-            <button class="item" data-id="temple"><img src="media/temple-launch.jpg" alt=""><span><b>Mountain Temple</b><small>vibe-coded in 2 days · <span class="hl">5,300+ players</span></small></span></button>
-            <button class="item" data-id="passport"><img src="img/passport-hand.jpg" alt=""><span><b>AI Passport → iPhone 4</b><small>open source · <span class="hl">377 downloads</span></small></span></button>
+            <button class="item" data-id="temple"><img src="media/temple-launch.jpg" alt=""><span><b>Mountain Temple game</b><small>vibe-coded in 2 days · <span class="hl">5,300+ players</span></small></span></button>
+            <button class="item" data-id="passport"><img src="img/passport-hand.jpg" alt=""><span><b>AI Passport → iPhone 4</b><small>open source · <span class="hl">382 downloads</span></small></span></button>
             <button class="item" data-id="hi3d"><img src="media/hi3d-promo.jpg" alt=""><span><b>Hi3D creator</b><small>AI 3D · <span class="hl">rewarded by the team</span></small></span></button>
             <div class="grp">Words &amp; the rest of me</div>
             <button class="item" data-id="words"><span class="ph">Aa</span><span><b>Second language, daily life</b><small>why I won't hand you machine English</small></span></button>
             <button class="item" data-id="ipad"><img src="img/ipad-setup.jpg" alt=""><span><b>iPad accessories review</b><small>writing sample · shot by me</small></span></button>
-            <button class="item" data-id="lukita"><img src="img/lukita.jpg" alt=""><span><b>Lukita mío</b><small>football subtitles · <span class="hl">276K plays</span></small></span></button>
+            <button class="item" data-id="lukita"><img src="img/lukita.jpg" alt=""><span><b>Lukita mío</b><small>fan account · <span class="hl">276K views</span></small></span></button>
             <button class="item" data-id="job"><span class="ph">✦</span><span><b>AIGC video &amp; creators</b><small>day job · <span class="hl">300+ AI videos</span></small></span></button>
           </nav>
           <article class="detail" id="detail"></article><div class="cycle" id="cycle"></div>
@@ -211,12 +215,14 @@ footer{flex:none;text-align:center;color:var(--chalk-soft);font-size:12px}
 
 <template id="temple">
   <div class="kicker">Vibe-coded game · 3D</div>
-  <h2>Mountain Temple</h2>
+  <h2>Mountain Temple game</h2>
   <div class="gal"><video src="media/temple-launch.mp4" poster="media/temple-launch.jpg" controls playsinline preload="none"></video><video src="media/temple-update.mp4" poster="media/temple-update.jpg" controls playsinline preload="none"></video></div>
   <p>A cozy Chinese-style Taoist temple you can wander, light incense, make a wish and draw a fortune. I built it in 2 days after the Korean hit <i>Sansa</i>, the AI-made virtual temple that pulled a million visits in a week, and released it as a Xiaohongshu mini app. The 3D props are modeled with Hi3D.</p>
   <div class="stats"><span>2,000 players in week one</span><span>5,300+ players</span></div>
   <div class="btns"><a href="temple/">Play in your browser</a></div>
   <p class="note-s">The original mini app only opens on Chinese iOS, so this is a web build of the same game.</p>
+  <p class="note-s">Original Xiaohongshu posts are linked below. Depending on your network and device, Xiaohongshu may ask you to log in before it opens them.</p>
+  <div class="btns"><a class="ghost" href="https://www.xiaohongshu.com/discovery/item/6af426dd0000000018024273">Launch post</a><a class="ghost" href="https://www.xiaohongshu.com/explore/6aff3855000000002b029cc8">Update post</a></div>
   <p style="margin-top:22px"><b>Now cooking: <i>Yum Cha Time!</i></b> My next game, built for Tencent's Youdianling AI game jam. A first-person Cantonese tea house kitchen: pinch har gow, fold siu mai, steam the baskets, then push the cart out to the dining room before it all goes cold.</p>
   <div class="gal"><img src="img/yumcha-kitchen.jpg" alt="Yum Cha Time! kitchen" style="height:auto;aspect-ratio:16/9"></div>
 </template>
@@ -226,8 +232,11 @@ footer{flex:none;text-align:center;color:var(--chalk-soft);font-size:12px}
   <h2>Turning an AI Passport into an iPhone 4</h2>
   <div class="gal"><img src="img/passport-apps.jpg" alt="" style="height:260px;object-fit:contain;background:#fff"><img src="img/passport-features.jpg" alt="" style="height:260px;object-fit:contain;background:#fff"><img src="img/passport-hand.jpg" alt="" style="height:260px"></div>
   <p>With Claude, I rebuilt the interface of a wearable AI "Passport" into a classic iPhone 4 style mini phone with an AI agent and a daily Bingo card inside, then added an astrology-dice app and a guided-meditation app. All three are up on the community store.</p>
-  <div class="stats"><span>3 community apps</span><span>377 downloads</span><span>1,480 views</span></div>
-  <div class="btns"><a href="https://github.com/Lukaze0909/ai-passport-mini-iphone">See it on GitHub</a></div>
+  <div class="stats"><span>3 community apps</span><span>382 downloads</span><span>1,495 views</span></div>
+  <div class="gal"><img src="img/passport-dashboard.jpg" alt="Creator dashboard" style="height:auto"></div>
+  <div class="btns"><a href="https://ai-passport.folotoy.cn/plays/2145/">Community page</a><a class="ghost" href="https://github.com/Lukaze0909/ai-passport-mini-iphone">GitHub</a></div>
+  <p class="note-s">Original Xiaohongshu posts are linked below. Depending on your network and device, Xiaohongshu may ask you to log in before it opens them.</p>
+  <div class="btns"><a class="ghost" href="https://www.xiaohongshu.com/discovery/item/6aeb3dca0000000002034651">Build post</a></div>
 </template>
 
 <template id="hi3d">
@@ -235,6 +244,8 @@ footer{flex:none;text-align:center;color:var(--chalk-soft);font-size:12px}
   <h2>Hi3D creator</h2>
   <div class="gal"><video src="media/hi3d-promo.mp4" poster="media/hi3d-promo.jpg" controls playsinline preload="none"></video></div>
   <p>I use Hi3D to model the game's props, like a vending machine, cats and snacks. The video above walks through the workflow; the Hi3D team picked it up and rewarded it. Right now I'm testing their AI relief models for 3D printing.</p>
+  <p class="note-s">Original Xiaohongshu posts are linked below. Depending on your network and device, Xiaohongshu may ask you to log in before it opens them.</p>
+  <div class="btns"><a class="ghost" href="https://www.xiaohongshu.com/explore/6afe7720000000002b02731a">Original post</a></div>
 </template>
 
 <template id="words">
@@ -259,9 +270,12 @@ footer{flex:none;text-align:center;color:var(--chalk-soft);font-size:12px}
 <template id="lukita">
   <div class="kicker">Side channel · translation</div>
   <h2>Lukita mío</h2>
-  <p>A Luka Modrić fan channel where I translate Spanish and English interviews, press conferences, football news and a BBC documentary on Gareth Bale into Chinese subtitles. Pure love for the game, and good practice for my ear.</p>
-  <div class="stats"><span>Xiaohongshu: 1,360 followers · 116K likes &amp; saves</span><span>Bilibili: 276K plays</span><span>Top video: 123K plays</span></div>
+  <p>A Luka Modrić fan account I run on Bilibili and Xiaohongshu. I find the clips, translate the Spanish and English myself, subtitle and edit the videos: interviews, press conferences, football news and a BBC documentary on Gareth Bale. Pure love for the game, and good practice for my ear.</p>
+  <div class="stats"><span>276K views on Bilibili</span><span>Top video: 123K views</span><span>Xiaohongshu: 1,360 followers · 116K likes &amp; saves</span></div>
+  <div class="stats"><span>Fan account operation</span><span>English + Spanish translation</span><span>Video editing &amp; subtitles</span></div>
   <div class="btns"><a class="ghost" href="https://space.bilibili.com/852686">Bilibili</a></div>
+  <p class="note-s">Original Xiaohongshu posts are linked below. Depending on your network and device, Xiaohongshu may ask you to log in before it opens them.</p>
+  <div class="btns"><a class="ghost" href="https://www.xiaohongshu.com/user/profile/5b64994e9c75200001667687">Xiaohongshu account</a></div>
 </template>
 
 <template id="job">
@@ -271,6 +285,7 @@ footer{flex:none;text-align:center;color:var(--chalk-soft);font-size:12px}
   <p>Since 2026 I've produced 300+ AI-generated shoppable videos with Seedance for a US TikTok Shop store and merchant clients, with 50+ organic orders and zero samples. I know how many rerolls it takes to get one usable clip, and I can spot that uncanny "AI feel" from a mile away.</p>
 </template>
 
+<div id="lb"><img alt=""></div>
 <script>
 const detail=document.getElementById('detail'),url=document.getElementById('url'),bar=document.getElementById('cycle'),mobile=()=>matchMedia('(max-width:760px)').matches;
 const order=[...document.querySelectorAll('.item')].map(b=>b.dataset.id);
@@ -292,6 +307,10 @@ function tick(){ if(!auto||mobile())return; bar.classList.remove('run'); void ba
   clearTimeout(timer); timer=setTimeout(()=>show(order[(order.indexOf(cur)+1)%order.length],false),10000); }
 function stop(){ if(!auto)return; auto=false; clearTimeout(timer); bar.classList.remove('run'); bar.style.display='none'; }
 document.querySelectorAll('.item').forEach(b=>b.addEventListener('click',()=>show(b.dataset.id,true)));
+const lb=document.getElementById('lb');
+detail.addEventListener('click',e=>{const im=e.target.closest('.gal img');if(!im)return;stop();lb.querySelector('img').src=im.src;lb.classList.add('on')});
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 ['wheel','pointerdown','touchstart','keydown'].forEach(ev=>document.querySelector('.screen').addEventListener(ev,stop,{passive:true}));
 document.querySelectorAll('.top [data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.go,true)}));
 const start=location.hash.slice(1), ok=document.getElementById(start)&&document.getElementById(start).tagName==='TEMPLATE';
