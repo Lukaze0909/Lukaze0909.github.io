@@ -5,138 +5,331 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ada Fu · Hands-on AI &amp; Tech</title>
 <meta name="description" content="Ada Fu, hands-on AI & consumer tech reviewer. I build with the tools I review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f1ea;--card:#fffdf9;--ink:#2a2420;--soft:#7d6f66;--acc:#0f5c5a;--line:#e7ddd2}
-@media (prefers-color-scheme:dark){:root{--bg:#191614;--card:#24201d;--ink:#f2ebe4;--soft:#b3a69b;--acc:#5fb3ae;--line:#3a332e}}
+:root{
+  --desk:#151413;--dot:#2a2826;--chalk:#efe7dc;--chalk-soft:#a79d92;
+  --alu:#c9cbcf;--alu-dark:#8d9096;--bezel:#0d0d0e;
+  --paper:#f7f2ea;--grid:#e6ddd0;--ink:#2a2420;--soft:#7d6f66;--line:#e2d7ca;
+  --acc:#e0573c;--acc-soft:#fbe3dc;--teal:#0f5c5a;
+  --note1:#f6e27a;--note2:#f4b8c4;--note3:#bfe0d2;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.5}
-.wrap{max-width:620px;margin:0 auto;padding:36px 16px 56px}
-header{text-align:center;margin-bottom:26px}
-.av{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--card);box-shadow:0 2px 12px rgba(0,0,0,.12)}
-h1{font-size:26px;margin:12px 0 2px}
-.tag{color:var(--acc);font-weight:600;margin:0 0 8px}
-.bio{color:var(--soft);font-size:15px;margin:0 auto;max-width:480px}
-.links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
-.links a{font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.04)}
-.card img.hero{width:100%;display:block;max-height:340px;object-fit:cover}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.two img{width:100%;height:220px;object-fit:cover;display:block}
-.body{padding:16px 18px 18px}
-.card h2{font-size:18px;margin:0 0 4px}
-.kicker{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--acc);font-weight:700}
-.card p{margin:6px 0;font-size:14.5px}
-.stats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
-.stats span{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.btns a{font-size:13.5px;text-decoration:none;color:#fff;background:var(--acc);border-radius:10px;padding:8px 13px}
-.btns a.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-.row{display:flex;gap:14px;align-items:center}
-.row img{width:72px;height:72px;border-radius:14px;object-fit:cover;flex:none}
-footer{text-align:center;color:var(--soft);font-size:12.5px;margin-top:30px}
+html,body{margin:0}
+body{background:var(--desk);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px;color:var(--chalk);font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.5;min-height:100vh;overflow-x:hidden}
+a{color:inherit}
+.hand{font-family:Caveat,cursive}
+
+/* stage */
+.stage{position:relative;height:100vh;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 20px 26px;gap:14px}
+body{overflow:hidden}
+.top{flex:none;display:flex;justify-content:center;gap:28px;font-family:Caveat,cursive;font-size:24px;color:var(--chalk-soft)}
+.top a{text-decoration:none}.top a:hover{color:var(--chalk)}
+.top .smile{color:var(--acc)}
+
+/* sticky notes */
+.notes{position:absolute;top:9%;display:flex;flex-direction:column;gap:16px;width:150px;z-index:3}
+.notes.l{left:-128px}.notes.r{right:-128px}
+.note{position:relative;color:#2b2622;padding:16px 12px 12px;box-shadow:0 8px 16px rgba(0,0,0,.4);font-size:12px;line-height:1.4}
+.note::before{content:"";position:absolute;top:-9px;left:50%;width:46px;height:16px;transform:translateX(-50%);background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.25));border:1px solid rgba(255,255,255,.6);border-radius:4px 4px 2px 2px;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.n1{background:var(--note1);transform:rotate(-1.5deg)}
+.n2{background:var(--note3);transform:rotate(1deg)}
+.n3{background:var(--note2);transform:rotate(1.2deg)}
+.n4{background:var(--note1);transform:rotate(-1deg)}
+.note .av{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #fff;display:block;margin-bottom:8px}
+.note h1{font-family:Fraunces,Georgia,serif;font-size:19px;margin:0;line-height:1.1}
+.note .role{font-family:Caveat,cursive;font-size:17px;line-height:1.1;margin-top:4px}
+.note ul{list-style:none;padding:0;margin:0}
+.note li{margin:3px 0}
+.note .lbl{font-family:Caveat,cursive;font-size:17px;margin-bottom:4px}
+.note a{text-decoration:none;border-bottom:1.5px solid rgba(0,0,0,.35)}
+.note a:hover{border-color:#000}
+.memo{font-family:Caveat,cursive;font-size:18px;line-height:1.15}
+
+/* laptop */
+.laptop{position:relative;flex:none;width:min(1120px,calc(100vw - 360px),calc((100vh - 120px) * 1.6 + 28px))}
+.lid{position:relative;z-index:2;background:linear-gradient(#2a2b2e,#1c1d20);border-radius:20px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 0 1px #3a3b3f}
+.cam{width:7px;height:7px;border-radius:50%;background:#0a0a0a;box-shadow:0 0 0 2px #26272a;margin:-6px auto 6px}
+.screen{position:relative;aspect-ratio:16/10;background:var(--paper);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}
+.base{position:relative;height:18px;margin:0 -5%;background:linear-gradient(#d9dbde,#a5a8ad 70%,#7f8287);border-radius:0 0 18px 18px;box-shadow:0 18px 30px rgba(0,0,0,.5)}
+.base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:7px;transform:translateX(-50%);background:linear-gradient(#9fa2a7,#c4c6ca);border-radius:0 0 10px 10px}
+
+/* browser chrome inside the screen */
+.bar{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#ece6dc;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.url{flex:1;max-width:460px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 12px;font-size:12px;color:var(--soft);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.url b{color:var(--ink);font-weight:500}
+
+.app{flex:1;min-height:0;display:grid;grid-template-columns:minmax(220px,34%) 1fr}
+.side{min-height:0;overflow:auto;border-right:1px solid var(--line);background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;padding:14px 12px 20px}
+.side h2{font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.15;margin:4px 6px 2px}
+.side .sub{font-size:12px;color:var(--soft);margin:0 6px 12px}
+.grp{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--acc);font-weight:600;margin:14px 6px 6px}
+.item{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%;padding:8px;border-radius:12px;background:rgba(255,255,255,.75);border:1px solid transparent;margin-bottom:6px;transition:background .15s,border-color .15s,transform .15s}
+.item:hover{background:#fff;transform:translateX(2px)}
+.item.on{background:#fff;border-color:var(--acc);box-shadow:0 2px 0 var(--acc-soft)}
+.item img,.item .ph{width:46px;height:46px;border-radius:9px;object-fit:cover;flex:none;background:var(--acc-soft);display:flex;align-items:center;justify-content:center;font-family:Caveat,cursive;font-size:22px;color:var(--acc)}
+.item b{display:block;font-size:13.5px;font-weight:600;line-height:1.25}
+.item small{display:block;font-size:11.5px;color:var(--soft);line-height:1.3;margin-top:1px}
+.item .hl{color:var(--acc);font-weight:600}
+
+.detail{min-height:0;overflow:auto;background:#fffdf9;padding:26px 30px 40px;scroll-behavior:smooth}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.3px;color:var(--acc);font-weight:600}
+.detail h2{font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1.12;margin:6px 0 12px}
+.detail p{font-size:15px;margin:10px 0;max-width:62ch}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:14px 0}
+.gal img{width:100%;height:190px;object-fit:cover;border-radius:12px;display:block}
+.gal video{width:100%;max-height:420px;border-radius:12px;display:block;background:#000}
+.stats{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.stats span{font-size:12.5px;background:var(--acc-soft);color:#8a2f1d;border-radius:8px;padding:3px 9px;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btns a{font-size:13.5px;text-decoration:none;color:#fff;background:var(--ink);border-radius:10px;padding:8px 14px}
+.btns a.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+blockquote{margin:14px 0;padding:12px 16px;border-left:3px solid var(--acc);background:var(--paper);border-radius:0 10px 10px 0;font-size:14px}
+.note-s{font-size:12.5px;color:var(--soft)}
+
+/* the robot */
+.bot{position:absolute;left:-168px;bottom:-40px;width:190px;height:190px;z-index:4}
+.bot canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.bot canvas:active{cursor:grabbing}
+.bot .tag{position:absolute;left:4px;top:-52px;width:130px;font-family:Caveat,cursive;font-size:24px;line-height:1.05;color:var(--chalk);transform:rotate(-6deg);pointer-events:none}
+.bot .tag svg{display:block;margin:2px 0 0 -6px}
+.bot .hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:Caveat,cursive;font-size:17px;color:var(--chalk-soft);pointer-events:none}
+
+footer{flex:none;text-align:center;color:var(--chalk-soft);font-size:12px}
+
+/* narrower screens: let the page scroll, notes go above */
+@media (max-width:1100px),(max-height:600px){
+  body{overflow:auto}
+  .stage{height:auto;min-height:0;padding:26px 16px 40px}
+  .laptop{width:min(100%,1000px)}
+  .notes{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;width:auto;margin:6px 0}
+  .note{width:170px}
+  .bot{position:relative;left:auto;bottom:auto;margin:60px auto 0;width:180px;height:180px}
+  .bot .tag{left:120px;top:-30px}
+}
+@media (max-width:760px){
+  .top{font-size:21px;gap:18px}
+  .note{width:calc(50% - 10px);min-width:140px}
+  .lid{padding:0;background:none;box-shadow:none;border-radius:0}
+  .cam,.bar{display:none}
+  .screen{aspect-ratio:auto;border-radius:16px;overflow:visible}
+  .app{display:block}
+  .side{border-right:none;border-radius:16px 16px 0 0;overflow:visible}
+  .detail{overflow:visible;border-top:1px solid var(--line);padding:22px 18px 30px;border-radius:0 0 16px 16px}
+  .detail h2{font-size:25px}
+  .gal img{height:150px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <img class="av" src="img/avatar.jpg" alt="Ada Fu">
-  <h1>Ada Fu</h1>
-  <p class="tag">Hands-on AI &amp; Consumer Tech</p>
-  <p class="bio">I build with the tools I review. AI video, AI agents, a desk robot, a pocket gadget or two, all in daily use way past the unboxing. Creator marketer by day, tinkerer by night.</p>
-  <div class="links">
-    <a href="mailto:adafu.market@gmail.com">Email</a>
-    <a href="https://www.linkedin.com/in/ada-fu-36665b452/">LinkedIn</a>
-    <a href="https://github.com/Lukaze0909">GitHub</a>
-    <a href="https://space.bilibili.com/852686">Bilibili</a>
-    <a href="https://www.xiaohongshu.com/user/profile/5b64994e9c75200001667687">Xiaohongshu</a>
-  </div>
-</header>
+<div class="stage">
+  <nav class="top"><span class="smile">:)</span><a href="#stackchan" data-go="stackchan">work</a><a href="#words" data-go="words">words</a><a href="mailto:adafu.market@gmail.com">say hi</a></nav>
 
-<div class="card">
-  <div class="body">
-    <div class="kicker">Words · reading &amp; translation</div>
-    <h2>I care how a sentence sounds</h2>
-    <p>English is my everyday working language and Chinese is home. I read a lot in both, and it leaks into how I write. My all-time favorites are <i>The Razor's Edge</i>, <i>Escape from Freedom</i> and <i>Dream of the Red Chamber</i>. Lately it's been Dostoevsky (<i>White Nights</i>, <i>Notes from Underground</i>) and <i>The Pilgrim's Progress</i>. For comedy, Vir Das every time.</p>
-    <p>I translated Peter Gould's AMC Q&amp;A on the <i>Better Call Saul</i> finale into Chinese, eleven long answers where the hard part was keeping his jokes and half-finished thoughts sounding like him. One line my translation partner, an English major, kept getting stuck on:</p>
-    <blockquote style="margin:10px 0;padding:10px 14px;border-left:3px solid var(--acc);background:var(--bg);border-radius:0 10px 10px 0;font-size:14px">"...why does this guy with a soul flatten himself out into a cartoon character?"<br><span style="color:var(--acc)">为何一个生动鲜活的人物，甘愿把自己挤压成一个扁平的卡通角色而存在。</span></blockquote>
-    <p>"Willingly" (甘愿) isn't in the English. It's in the "himself". I also wrote a long review of <i>Network</i>, which together with <i>Memento</i> is my current movie obsession.</p>
-    <div class="btns"><a class="ghost" href="https://www.douban.com/group/topic/273288217/">Better Call Saul translation</a><a class="ghost" href="https://movie.douban.com/review/17652511/">Network review</a></div>
-  </div>
+
+  <main class="laptop">
+  <aside class="notes l">
+    <div class="note n1">
+      <img class="av" src="img/avatar.jpg" alt="Ada Fu">
+      <h1>Ada Fu</h1>
+      <div class="role">hands-on AI &amp; consumer tech</div>
+    </div>
+    <div class="note n2">
+      <div class="lbl">about me</div>
+      <ul>
+        <li>Shanghai · UTC+8</li>
+        <li>Remote, full-time or part-time</li>
+        <li>English · 中文 · Español</li>
+        <li>Creator marketer by day, tinkerer by night</li>
+      </ul>
+    </div>
+  </aside>
+
+  <aside class="notes r">
+    <div class="note n3">
+      <div class="lbl">find me</div>
+      <ul>
+        <li><a href="mailto:adafu.market@gmail.com">Email me</a></li>
+        <li><a href="https://www.linkedin.com/in/ada-fu-36665b452/">LinkedIn</a></li>
+        <li><a href="https://github.com/Lukaze0909">GitHub</a></li>
+      </ul>
+    </div>
+    <div class="note n4 memo">memo: if I review it,<br>I've lived with it.<br>No spec-sheet reviews.</div>
+  </aside>
+    <div class="lid">
+      <div class="cam"></div>
+      <div class="screen">
+        <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url" id="url">lukaze0909.github.io/<b>stackchan</b></div><div style="width:45px"></div></div>
+        <div class="app">
+          <nav class="side" id="side">
+            <div class="grp" style="margin-top:2px">Things I built</div>
+            <button class="item" data-id="stackchan"><img src="img/stackchan.jpg" style="object-position:50% 80%" alt=""><span><b>Claude-powered desk robot</b><small><span class="hl">ESP32</span> · my own Jarvis</small></span></button>
+            <button class="item" data-id="temple"><img src="media/temple-launch.jpg" alt=""><span><b>Mountain Temple</b><small>vibe-coded in 2 days · <span class="hl">5,300+ players</span></small></span></button>
+            <button class="item" data-id="passport"><img src="img/passport-hand.jpg" alt=""><span><b>AI Passport → iPhone 4</b><small>open source · <span class="hl">377 downloads</span></small></span></button>
+            <button class="item" data-id="hi3d"><img src="media/hi3d-promo.jpg" alt=""><span><b>Hi3D creator</b><small>AI 3D · <span class="hl">rewarded by the team</span></small></span></button>
+            <div class="grp">Words &amp; the rest of me</div>
+            <button class="item" data-id="words"><span class="ph">Aa</span><span><b>Second language, daily life</b><small>why I won't hand you machine English</small></span></button>
+            <button class="item" data-id="ipad"><img src="img/ipad-setup.jpg" alt=""><span><b>iPad accessories review</b><small>writing sample · shot by me</small></span></button>
+            <button class="item" data-id="lukita"><img src="img/lukita.jpg" alt=""><span><b>Lukita mío</b><small>football subtitles · <span class="hl">276K plays</span></small></span></button>
+            <button class="item" data-id="job"><span class="ph">✦</span><span><b>AIGC video &amp; creators</b><small>day job · <span class="hl">300+ AI videos</span></small></span></button>
+          </nav>
+          <article class="detail" id="detail"></article><div class="cycle" id="cycle"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bot" id="bot">
+      <canvas id="sc"></canvas>
+      <div class="tag">this is my<br>StackChan
+        <svg width="60" height="40" viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="margin:-4px 0 0 70px"><path d="M6 4C20 10 34 22 40 36"/><path d="M30 30l10 7 2-12"/></svg>
+      </div>
+      <div class="hint">drag me around</div>
+    </div>
+  </main>
+
+
+  <footer>Made by Ada, with Claude. The little robot is a live 3D model of mine.</footer>
 </div>
 
-<div class="card">
-  <img class="hero" src="img/ipad-setup.jpg" alt="iPad accessories setup">
-  <div class="body">
-    <div class="kicker">Writing sample · product review</div>
-    <h2>The only four iPad accessories you actually need</h2>
-    <p>A buyer-first roundup I wrote and shot myself: a cover, a cheaper dupe, a folding keyboard, a stylus and an ¥18 stand. Real prices, what I'd skip and why, and the honest bit at the end about how most of us just end up watching shows on it.</p>
-    <div class="btns"><a href="writing/ipad-accessories.html">Read it in English</a><a class="ghost" href="https://mp.weixin.qq.com/s/rPshcsmDFuvjT0-sTcKpmw">Chinese original</a></div>
-  </div>
-</div>
+<template id="stackchan">
+  <div class="kicker">AI hardware · daily use</div>
+  <h2>My Claude-powered desk robot</h2>
+  <div class="gal"><img src="img/stackchan.jpg" alt=""><img src="img/expo-booth.jpg" alt=""><img src="img/expo-makers.jpg" alt=""></div>
+  <p>StackChan is an open-source desk robot built on an ESP32-S3 chip (M5Stack CoreS3). I flashed my own firmware and turned it into a Claude-powered assistant that lives on my desk.</p>
+  <p>Claude is my Jarvis and my Samantha. Through this little body it hears me, talks back, sees through its camera, reacts when I pat its head and turns around to find me. It switches on my air conditioner, checks the air quality and weather every morning, and nudges me when something's on my calendar.</p>
+  <p>Months of daily use also means months of fixing things: the speaker cutting out when it got warm, the camera, the battery. It's the one gadget I'd genuinely miss.</p>
+  <div class="stats"><span>ESP32-S3</span><span>Custom firmware</span><span>Hearing · speech · vision · touch · motion</span><span>Smart home + daily briefings</span></div>
+  <p><b>Out in the world.</b> I took it to a maker expo in Shanghai, where it met its M5Stack siblings, a robot dog and a robot fight cage.</p>
+  <div class="gal"><img src="img/expo-dog.jpg" alt=""><img src="img/expo-cage.jpg" alt=""></div>
+  <p><b>Through its eyes.</b> Photos it took itself: its first look at the Bund, and a concert stream it watched with me.</p>
+  <div class="gal"><img src="img/sc-eye-bund.jpg" alt=""><img src="img/sc-eye-concert.jpg" alt=""></div>
+</template>
 
-<div class="card">
-  <img class="hero" style="object-position:50% 75%" src="img/stackchan.jpg" alt="StackChan desk robot">
-  <div class="body">
-    <div class="kicker">AI hardware · long-term daily use</div>
-    <h2>A Claude-powered desk robot</h2>
-    <p>I turned an open-source StackChan (M5Stack) into an always-on companion: it hears, talks, sees through its camera, reacts to touch and turns its head to find me. Months of daily use and firmware tinkering, including the week I fixed its speaker cutting out every time it got warm.</p>
-    <div class="stats"><span>Hearing · speech · vision · touch · motion</span><span>Custom firmware</span></div>
-  </div>
-</div>
+<template id="temple">
+  <div class="kicker">Vibe-coded game · 3D</div>
+  <h2>Mountain Temple</h2>
+  <div class="gal"><video src="media/temple-launch.mp4" poster="media/temple-launch.jpg" controls playsinline preload="none"></video><video src="media/temple-update.mp4" poster="media/temple-update.jpg" controls playsinline preload="none"></video></div>
+  <p>A cozy Chinese-style Taoist temple you can wander, light incense, make a wish and draw a fortune. I built it in 2 days after the Korean hit <i>Sansa</i>, the AI-made virtual temple that pulled a million visits in a week, and released it as a Xiaohongshu mini app. The 3D props are modeled with Hi3D.</p>
+  <div class="stats"><span>2,000 players in week one</span><span>5,300+ players</span></div>
+  <div class="btns"><a href="temple/">Play in your browser</a></div>
+  <p class="note-s">The original mini app only opens on Chinese iOS, so this is a web build of the same game.</p>
+</template>
 
-<div class="card">
-  <div class="two"><img src="img/temple-1.jpg" alt="Mountain Temple game"><img src="img/temple-2.jpg" alt="Mountain Temple game update"></div>
-  <div class="body">
-    <div class="kicker">Vibe-coded game · 3D</div>
-    <h2>Mountain Temple</h2>
-    <p>A cozy Chinese-style Taoist temple you can wander, light incense, make a wish and draw a fortune. Built in 2 days, inspired by a viral Korean title, released as a Xiaohongshu mini app. 3D props modeled with Hi3D.</p>
-    <div class="stats"><span>2,000 players in week one</span><span>5,300+ players</span></div>
-    <div class="btns"><a href="temple/">Play in your browser</a><a class="ghost" href="https://www.xiaohongshu.com/discovery/item/6af426dd0000000018024273">Launch post</a></div>
-  </div>
-</div>
+<template id="passport">
+  <div class="kicker">Open source · pocket AI device</div>
+  <h2>Turning an AI Passport into an iPhone 4</h2>
+  <div class="gal"><img src="img/passport-apps.jpg" alt=""><img src="img/passport-hand.jpg" alt=""></div>
+  <p>With Claude, I rebuilt the interface of a wearable AI "Passport" into a classic iPhone 4 style mini phone with an AI agent and a daily Bingo card inside, then added an astrology-dice app and a guided-meditation app. All three are up on the community store.</p>
+  <div class="stats"><span>3 community apps</span><span>377 downloads</span><span>1,480 views</span></div>
+  <div class="btns"><a href="https://github.com/Lukaze0909/ai-passport-mini-iphone">See it on GitHub</a></div>
+</template>
 
-<div class="card">
-  <div class="two"><img src="img/passport-apps.jpg" alt="AI mini phone apps"><img src="img/passport-hand.jpg" alt="Passport device in hand"></div>
-  <div class="body">
-    <div class="kicker">Open source · pocket AI device</div>
-    <h2>Turning an AI Passport into an iPhone 4</h2>
-    <p>With Claude, I rebuilt the interface of a wearable AI "Passport" into a classic iPhone 4 style mini phone with an AI agent and a daily Bingo card inside, then added an astrology-dice app and a guided-meditation app. All three are up on the community store.</p>
-    <div class="stats"><span>3 community apps</span><span>377 downloads</span><span>1,480 views</span></div>
-    <div class="btns"><a href="https://github.com/Lukaze0909/ai-passport-mini-iphone">GitHub</a><a class="ghost" href="https://www.xiaohongshu.com/discovery/item/6aeb3dca0000000002034651">Build post</a></div>
-  </div>
-</div>
+<template id="hi3d">
+  <div class="kicker">AI 3D · creator partnership</div>
+  <h2>Hi3D creator</h2>
+  <div class="gal"><video src="media/hi3d-promo.mp4" poster="media/hi3d-promo.jpg" controls playsinline preload="none"></video></div>
+  <p>I use Hi3D to model the game's props, like a vending machine, cats and snacks. The video above walks through the workflow; the Hi3D team picked it up and rewarded it. Right now I'm testing their AI relief models for 3D printing.</p>
+</template>
 
-<div class="card">
-  <img class="hero" src="img/hi3d.jpg" alt="Hi3D vending machine">
-  <div class="body">
-    <div class="kicker">AI 3D · creator partnership</div>
-    <h2>Hi3D creator</h2>
-    <p>I use Hi3D to model the game's props (a vending machine, cats, snacks) and made a promo video showing the workflow, which the Hi3D team recognized and rewarded. Now testing AI relief models for 3D printing.</p>
-    <div class="btns"><a class="ghost" href="https://www.xiaohongshu.com/explore/6afe7720000000002b02731a">Watch the video</a></div>
-  </div>
-</div>
+<template id="words">
+  <div class="kicker">Language</div>
+  <h2>Second language, daily life</h2>
+  <p>English is my second language and the one I spend most of my day in. I work in it, and I also read, binge and laugh in it: Dostoevsky at night, Vir Das stand-up, <i>Better Call Saul</i> on repeat. So I can hear when a sentence sounds like it came out of a translation app, and I won't hand you one.</p>
+  <p>All-time favorites: <i>The Razor's Edge</i>, <i>Escape from Freedom</i>, <i>Dream of the Red Chamber</i>. Lately: <i>White Nights</i>, <i>Notes from Underground</i>, <i>The Pilgrim's Progress</i>. Current movie obsessions: <i>Network</i>, which I wrote a long review of, and <i>Memento</i>.</p>
+  <p>I also translated Peter Gould's AMC Q&amp;A on the <i>Better Call Saul</i> finale into Chinese. One line my English-major co-translator kept getting stuck on:</p>
+  <blockquote>"...why does this guy with a soul flatten himself out into a cartoon character?"<br><span style="color:var(--acc)">为何一个生动鲜活的人物，甘愿把自己挤压成一个扁平的卡通角色而存在。</span></blockquote>
+  <p class="note-s">甘愿 means "willingly". It isn't in the English. It's in the "himself".</p>
+  <div class="btns"><a class="ghost" href="https://www.douban.com/group/topic/273288217/">The full translation</a><a class="ghost" href="https://movie.douban.com/review/17652511/">Network review</a></div>
+</template>
 
-<div class="card">
-  <div class="body">
-    <div class="row"><img src="img/lukita.jpg" alt="Lukita mío">
-      <div><div class="kicker">Content · translation</div><h2>Lukita mío</h2></div></div>
-    <p>A Luka Modrić fan channel where I translate Spanish and English interviews, press conferences, football news and a BBC documentary on Gareth Bale into Chinese subtitles.</p>
-    <div class="stats"><span>Xiaohongshu: 1,360 followers · 116K likes &amp; saves</span><span>Bilibili: 276K plays</span><span>Top video: 123K plays</span></div>
-    <div class="btns"><a href="https://space.bilibili.com/852686">Bilibili</a><a class="ghost" href="https://www.xiaohongshu.com/user/profile/5b64994e9c75200001667687">Xiaohongshu</a></div>
-  </div>
-</div>
+<template id="ipad">
+  <div class="kicker">Writing sample · product review</div>
+  <h2>The only four iPad accessories you actually need</h2>
+  <div class="gal"><img src="img/ipad-setup.jpg" alt=""></div>
+  <p>A buyer-first roundup I wrote and shot myself: a cover, a cheaper dupe, a folding keyboard, a stylus and an ¥18 stand. Real prices, what I'd skip and why, and the honest bit at the end about how most of us just end up watching shows on it.</p>
+  <div class="btns"><a href="writing/ipad-accessories.html">Read it in English</a></div>
+</template>
 
-<div class="card">
-  <div class="body">
-    <div class="kicker">Day job</div>
-    <h2>AIGC video &amp; creator marketing</h2>
-    <p>Five years in creator partnerships for North America &amp; Europe. Since 2026 I've produced 300+ AI-generated shoppable videos with Seedance for a US TikTok Shop store and merchant clients. I know how many rerolls it takes to get one usable clip, and I can spot that uncanny "AI feel" from a mile away.</p>
-  </div>
-</div>
+<template id="lukita">
+  <div class="kicker">Side channel · translation</div>
+  <h2>Lukita mío</h2>
+  <p>A Luka Modrić fan channel where I translate Spanish and English interviews, press conferences, football news and a BBC documentary on Gareth Bale into Chinese subtitles. Pure love for the game, and good practice for my ear.</p>
+  <div class="stats"><span>Xiaohongshu: 1,360 followers · 116K likes &amp; saves</span><span>Bilibili: 276K plays</span><span>Top video: 123K plays</span></div>
+  <div class="btns"><a class="ghost" href="https://space.bilibili.com/852686">Bilibili</a></div>
+</template>
 
-<footer>Shanghai · remote · English / 中文 / Español</footer>
-</div>
-<script>try{if(/[?&]me\b/.test(location.search)){localStorage.setItem('skipgc','t');history.replaceState(null,'',location.pathname)}}catch(e){}</script>
+<template id="job">
+  <div class="kicker">Day job</div>
+  <h2>AIGC video &amp; creator marketing</h2>
+  <p>Five years in creator partnerships for North America &amp; Europe: I built an influencer team from zero, worked with 1,300+ creators and had 5 videos pass a million views.</p>
+  <p>Since 2026 I've produced 300+ AI-generated shoppable videos with Seedance for a US TikTok Shop store and merchant clients, with 50+ organic orders and zero samples. I know how many rerolls it takes to get one usable clip, and I can spot that uncanny "AI feel" from a mile away.</p>
+</template>
+
+<script>
+const detail=document.getElementById('detail'),url=document.getElementById('url'),bar=document.getElementById('cycle'),mobile=()=>matchMedia('(max-width:760px)').matches;
+const order=[...document.querySelectorAll('.item')].map(b=>b.dataset.id);
+let cur=null,auto=true,timer=null;
+function show(id,user){
+  const t=document.getElementById(id); if(!t||t.tagName!=='TEMPLATE')return;
+  cur=id;
+  detail.querySelectorAll('video').forEach(v=>v.pause());
+  detail.innerHTML=''; detail.appendChild(t.content.cloneNode(true)); detail.scrollTop=0;
+  document.querySelectorAll('.item').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+  const on=document.querySelector('.item.on'); if(on&&!mobile()) on.scrollIntoView({block:'nearest',behavior:'smooth'});
+  url.innerHTML='lukaze0909.github.io/<b>'+id+'</b>';
+  if(user){stop();try{history.replaceState(null,'','#'+id)}catch(e){}
+    if(mobile())detail.scrollIntoView({behavior:'smooth',block:'start'});
+    if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'/#'+id,title:id,event:true});}
+  else tick();
+}
+function tick(){ if(!auto||mobile())return; bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run');
+  clearTimeout(timer); timer=setTimeout(()=>show(order[(order.indexOf(cur)+1)%order.length],false),10000); }
+function stop(){ if(!auto)return; auto=false; clearTimeout(timer); bar.classList.remove('run'); bar.style.display='none'; }
+document.querySelectorAll('.item').forEach(b=>b.addEventListener('click',()=>show(b.dataset.id,true)));
+['wheel','pointerdown','touchstart','keydown'].forEach(ev=>document.querySelector('.screen').addEventListener(ev,stop,{passive:true}));
+document.querySelectorAll('.top [data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.go,true)}));
+const start=location.hash.slice(1), ok=document.getElementById(start)&&document.getElementById(start).tagName==='TEMPLATE';
+if(ok) auto=false;
+show(ok?start:'stackchan',false);
+</script>
+
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { createStackChan } from './assets/stackchan/stackchan.js';
+const canvas=document.getElementById('sc'), box=document.getElementById('bot');
+let renderer;
+try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true}); }catch(e){ box.style.display='none'; throw e; }
+renderer.setClearColor(0x000000,0); renderer.outputColorSpace=THREE.LinearSRGBColorSpace;
+const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(26,1,0.01,10);
+const sc=createStackChan(THREE,{arms:false}); scene.add(sc.object); await sc.ready;
+let az=0.35, el=0.18, dist=0.30, dragging=false, lx=0, ly=0, idle=3;
+canvas.addEventListener('pointerdown',e=>{dragging=true;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;az-=(e.clientX-lx)*0.01;el=Math.max(-0.2,Math.min(1.2,el+(e.clientY-ly)*0.006));lx=e.clientX;ly=e.clientY;idle=0});
+canvas.addEventListener('pointerup',()=>{dragging=false});
+canvas.addEventListener('click',()=>{sc.happy(true);sc.blink(220);setTimeout(()=>sc.happy(false),1600)});
+function resize(){const r=box.getBoundingClientRect();renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}
+addEventListener('resize',resize); resize();
+const target=new THREE.Vector3(0,0.04,0), right=new THREE.Vector3(), toCam=new THREE.Vector3();
+let t0=performance.now(), last=t0, turnAt=4, dir=1;
+function frame(now){
+  requestAnimationFrame(frame);
+  const t=(now-t0)/1000, dt=Math.min(0.1,(now-last)/1000); last=now;
+  idle+=dt; if(!dragging&&idle>2.5){ const goal=0.3*Math.sin(t*0.3); az+=(goal-az)*Math.min(1,dt*0.8); el+=(0.18-el)*Math.min(1,dt*0.8); }
+  if(t>turnAt){ sc.turnTo(dir*18); dir=-dir; turnAt=t+4+Math.random()*3; }
+  sc.update(t);
+  camera.position.set(target.x+Math.sin(az)*Math.cos(el)*dist, target.y+Math.sin(el)*dist, target.z-Math.cos(az)*Math.cos(el)*dist);
+  camera.lookAt(target); camera.updateMatrixWorld();
+  toCam.subVectors(camera.position,target).normalize(); right.setFromMatrixColumn(camera.matrixWorld,0);
+  sc.uniforms.uLightDir.value.copy(toCam).multiplyScalar(0.5).addScaledVector(right,-0.6).add(new THREE.Vector3(0,0.62,0)).normalize();
+  renderer.render(scene,camera);
+}
+requestAnimationFrame(frame);
+</script>
+<script>try{if(/[?&]me\b/.test(location.search)){localStorage.setItem('skipgc','t');history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}</script>
 <script data-goatcounter="https://adafu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

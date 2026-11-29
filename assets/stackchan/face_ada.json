@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "Classic",
+    "author": "stackchan-face-editor"
+  },
+  "canvas": {
+    "width": 320,
+    "height": 240
+  },
+  "palette": {
+    "primary": "#FFFFFF",
+    "secondary": "#FF99CC",
+    "background": "#000000"
+  },
+  "parts": {
+    "eyeL": {
+      "pos": {
+        "x": 237,
+        "y": 100
+      },
+      "shape": "pixel",
+      "width": 32,
+      "height": 32,
+      "upperLid": {
+        "angle": 0,
+        "cover": 0
+      },
+      "lowerLid": {
+        "angle": 0,
+        "cover": 0
+      },
+      "highlight": false,
+      "frames": {
+        "open": {
+          "w": 24,
+          "h": 24,
+          "palette": [
+            "#FFFFFF",
+            "#c17b9e",
+            "#7c81cb",
+            "#666bff",
+            "#4645b0",
+            "#7066ff",
+            "#7866ff",
+            "#8066ff",
+            "#8f66ff",
+            "#9466ff",
+            "#9c66ff",
+            "#a366ff",
+            "#ab66ff",
+            "#a366ff",
+            "#9c66ff"
+          ],
+          "data": "8PDw8PCAAfBQAeBx4BEwEdARYBHAAYARoAEwIzABoAEgQyARgAEgYyABgAEgEwEzIAGAASATATMgAYABMEMwAYABQCNAAYARoBGQATAiMAGgERBCEAHAARBCEAHQARAiEAHwATAR8BAx8PAw"
+        },
+        "closed": {
+          "w": 24,
+          "h": 24,
+          "palette": [
+            "#FFFFFF",
+            "#c17b9e",
+            "#01cc66",
+            "#0ccc66",
+            "#7ccc66",
+            "#7c0166",
+            "#7c0c66",
+            "#7c8166",
+            "#7c8102",
+            "#7c8119",
+            "#7c81cb"
+          ],
+          "data": "8PDw8PDw8PDw8PDw8PDwQBvwYBtgAuArIBLwECsC8PDw8PDw8PDw8PDw8PDwoA=="
+        }
+      },
+      "smooth": true
+    },
+    "eyeR": {
+      "pos": {
+        "x": 83,
+        "y": 100
+      },
+      "shape": "pixel",
+      "width": 32,
+      "height": 32,
+      "upperLid": {
+        "angle": 0,
+        "cover": 0
+      },
+      "lowerLid": {
+        "angle": 0,
+        "cover": 0
+      },
+      "highlight": false,
+      "frames": {
+        "open": {
+          "w": 24,
+          "h": 24,
+          "palette": [
+            "#FFFFFF",
+            "#c17b9e",
+            "#7c81cb",
+            "#666bff",
+            "#4645b0",
+            "#7066ff",
+            "#7866ff",
+            "#8066ff",
+            "#8f66ff",
+            "#9466ff",
+            "#9c66ff",
+            "#a366ff",
+            "#ab66ff",
+            "#a366ff",
+            "#9c66ff"
+          ],
+          "data": "8PDw8NAB8HAB8HBx8AARMBHgEWARsBGAAbABMCMwAZARIEMgAZABIGMgAYABIDMBEyABgAEgMwETIAGAATBDMAGAAUAjQAGAEaARkAEwIjABsAEQQhARsAEQQhAB0AEQIhAB8BEwAfAgMfDw"
+        },
+        "closed": {
+          "w": 24,
+          "h": 24,
+          "palette": [
+            "#FFFFFF",
+            "#c17b9e",
+            "#01cc66",
+            "#0ccc66",
+            "#7ccc66",
+            "#7c0166",
+            "#7c0c66",
+            "#7c8166",
+            "#7c8102",
+            "#7c8119",
+            "#7c81cb"
+          ],
+          "data": "8PDw8PDw8PDw8PDw8PDw8AAbwAJgG+ASICvwEAIr8PDw8PDw8PDw8PDw8PDwgA=="
+        }
+      },
+      "smooth": true
+    },
+    "mouth": {
+      "pos": {
+        "x": 159,
+        "y": 161
+      },
+      "shape": "pixel",
+      "minWidth": 50,
+      "maxWidth": 90,
+      "minHeight": 4,
+      "maxHeight": 60,
+      "frames": {
+        "closed": {
+          "w": 24,
+          "h": 24,
+          "palette": [
+            "#FFFFFF",
+            "#FF99CC"
+          ],
+          "data": "8PDw8PDw8PDw8PDw8PDw8PDwQAHAAXABUAFQAZABIBEAESABsCFAIfDw8PDw8PDw8PDw8GA="
+        },
+        "open": {
+          "w": 24,
+          "h": 24,
+          "palette": [
+            "#FFFFFF",
+            "#FF99CC"
+          ],
+          "data": "8PDw8PDw8PDw8PDw8PDw8PDwgEHwIAEwAfAAAUAR8AFQAfABQBHwYfDw8PDw8PDw8IA="
+        }
+      },
+      "smooth": true
+    },
+    "browL": {
+      "pos": {
+        "x": 216,
+        "y": 84
+      },
+      "shape": "pixel",
+      "width": 40,
+      "thickness": 6,
+      "angle": 0,
+      "smooth": false,
+      "frames": {
+        "open": {
+          "w": 24,
+          "h": 24,
+          "palette": [
+            "#FFFFFF",
+            "#FF99CC"
+          ],
+          "data": "8PDw8PDw8PAgIfAQIfAwAfBQAfDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwgA=="
+        }
+      }
+    },
+    "browR": {
+      "pos": {
+        "x": 104,
+        "y": 84
+      },
+      "shape": "pixel",
+      "width": 40,
+      "thickness": 6,
+      "angle": 0,
+      "smooth": false,
+      "frames": {
+        "open": {
+          "w": 24,
+          "h": 24,
+          "palette": [
+            "#FFFFFF",
+            "#FF99CC"
+          ],
+          "data": "8PDw8PDw8PAQIfBwIfBwAfBwAfDw8PDw8PDw8PDw8PDw8PDw8PDw8PDQ"
+        }
+      }
+    }
+  },
+  "animation": {
+    "blink": {
+      "interval": 4,
+      "duration": 180
+    },
+    "saccade": {
+      "interval": 3,
+      "amplitude": 0.4
+    },
+    "breath": {
+      "period": 3.5,
+      "depth": 0.6
+    }
+  },
+  "overlay": {}
+}
