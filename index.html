@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ada Fu — Hands-on AI &amp; Tech</title>
+<meta name="description" content="Ada Fu — hands-on AI & consumer tech reviewer. I build with the tools I review.">
+<style>
+:root{--bg:#f6f1ea;--card:#fffdf9;--ink:#2a2420;--soft:#7d6f66;--acc:#0f5c5a;--line:#e7ddd2}
+@media (prefers-color-scheme:dark){:root{--bg:#191614;--card:#24201d;--ink:#f2ebe4;--soft:#b3a69b;--acc:#5fb3ae;--line:#3a332e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:620px;margin:0 auto;padding:36px 16px 56px}
+header{text-align:center;margin-bottom:26px}
+.av{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--card);box-shadow:0 2px 12px rgba(0,0,0,.12)}
+h1{font-size:26px;margin:12px 0 2px}
+.tag{color:var(--acc);font-weight:600;margin:0 0 8px}
+.bio{color:var(--soft);font-size:15px;margin:0 auto;max-width:480px}
+.links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.links a{font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.card img.hero{width:100%;display:block;max-height:340px;object-fit:cover}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.two img{width:100%;height:220px;object-fit:cover;display:block}
+.body{padding:16px 18px 18px}
+.card h2{font-size:18px;margin:0 0 4px}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--acc);font-weight:700}
+.card p{margin:6px 0;font-size:14.5px}
+.stats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.stats span{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns a{font-size:13.5px;text-decoration:none;color:#fff;background:var(--acc);border-radius:10px;padding:8px 13px}
+.btns a.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.row{display:flex;gap:14px;align-items:center}
+.row img{width:72px;height:72px;border-radius:14px;object-fit:cover;flex:none}
+footer{text-align:center;color:var(--soft);font-size:12.5px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img class="av" src="img/avatar.jpg" alt="Ada Fu">
+  <h1>Ada Fu</h1>
+  <p class="tag">Hands-on AI &amp; Consumer Tech</p>
+  <p class="bio">I build with the tools I review — AI video, AI agents, desk robots and pocket gadgets, used every day, not just unboxed. Creator marketer by trade, tinkerer by habit.</p>
+  <div class="links">
+    <a href="mailto:adafu.market@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/ada-fu-36665b452/">LinkedIn</a>
+    <a href="https://github.com/Lukaze0909">GitHub</a>
+    <a href="https://space.bilibili.com/852686">Bilibili</a>
+    <a href="https://www.xiaohongshu.com/user/profile/5b64994e9c75200001667687">Xiaohongshu</a>
+  </div>
+</header>
+
+<div class="card">
+  <img class="hero" style="object-position:50% 75%" src="img/stackchan.jpg" alt="StackChan desk robot">
+  <div class="body">
+    <div class="kicker">AI hardware · long-term daily use</div>
+    <h2>A Claude-powered desk robot</h2>
+    <p>I turned an open-source StackChan (M5Stack) into an always-on companion: it hears, talks, sees through its camera, reacts to touch and turns its head to find me. Months of daily use and firmware tinkering — including fixing its own audio-amp dropouts and overheating.</p>
+    <div class="stats"><span>Hearing · speech · vision · touch · motion</span><span>Custom firmware</span></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="two"><img src="img/temple-1.jpg" alt="Mountain Temple game"><img src="img/temple-2.jpg" alt="Mountain Temple game update"></div>
+  <div class="body">
+    <div class="kicker">Vibe-coded game · 3D</div>
+    <h2>Mountain Temple</h2>
+    <p>A cozy Chinese-style Taoist temple you can wander, light incense, make a wish and draw a fortune. Built in 2 days, inspired by a viral Korean title, released as a Xiaohongshu mini app. 3D props modeled with Hi3D.</p>
+    <div class="stats"><span>2,000 players in week one</span><span>5,300+ players</span></div>
+    <div class="btns"><a href="temple/">Play in your browser</a><a class="ghost" href="https://www.xiaohongshu.com/discovery/item/6af426dd0000000018024273">Launch post</a></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="two"><img src="img/passport-apps.jpg" alt="AI mini phone apps"><img src="img/passport-hand.jpg" alt="Passport device in hand"></div>
+  <div class="body">
+    <div class="kicker">Open source · pocket AI device</div>
+    <h2>Turning an AI Passport into an iPhone 4</h2>
+    <p>With Claude, I rebuilt the interface of a wearable AI "Passport" into a classic iPhone 4–style mini phone with an AI agent inside, plus a daily Bingo, an astrology-dice app and a guided-meditation app — all published to the community store.</p>
+    <div class="stats"><span>3 community apps</span><span>377 downloads</span><span>1,480 views</span></div>
+    <div class="btns"><a href="https://github.com/Lukaze0909/ai-passport-mini-iphone">GitHub</a><a class="ghost" href="https://www.xiaohongshu.com/discovery/item/6aeb3dca0000000002034651">Build post</a></div>
+  </div>
+</div>
+
+<div class="card">
+  <img class="hero" src="img/hi3d.jpg" alt="Hi3D vending machine">
+  <div class="body">
+    <div class="kicker">AI 3D · creator partnership</div>
+    <h2>Hi3D creator</h2>
+    <p>I use Hi3D to model the game's props — a vending machine, cats, snacks — and made a promo video showing the workflow, which the Hi3D team recognized and rewarded. Now testing AI relief models for 3D printing.</p>
+    <div class="btns"><a class="ghost" href="https://www.xiaohongshu.com/explore/6afe7720000000002b02731a">Watch the video</a></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="body">
+    <div class="row"><img src="img/lukita.jpg" alt="Lukita mío">
+      <div><div class="kicker">Content · translation</div><h2>Lukita mío</h2></div></div>
+    <p>A Luka Modrić fan channel where I translate Spanish and English interviews, press conferences, football news and a BBC documentary on Gareth Bale into Chinese subtitles.</p>
+    <div class="stats"><span>Xiaohongshu: 1,360 followers · 116K likes &amp; saves</span><span>Bilibili: 276K plays</span><span>Top video: 123K plays</span></div>
+    <div class="btns"><a href="https://space.bilibili.com/852686">Bilibili</a><a class="ghost" href="https://www.xiaohongshu.com/user/profile/5b64994e9c75200001667687">Xiaohongshu</a></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="body">
+    <div class="kicker">Day job</div>
+    <h2>AIGC video &amp; creator marketing</h2>
+    <p>Five years in creator partnerships for North America &amp; Europe. Since 2026 I've produced 300+ AI-generated shoppable videos with Seedance for a US TikTok Shop store and merchant clients — so I know how many generations it takes to get one usable clip, and how to tell good AI footage from "AI feel".</p>
+  </div>
+</div>
+
+<footer>Shanghai · remote · English / 中文 / Español</footer>
+</div>
+</body>
+</html>

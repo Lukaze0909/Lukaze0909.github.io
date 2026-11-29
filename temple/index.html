@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>山中道观</title>
+<style>
+/* LXGW WenKai (霞鹜文楷) © LXGW, SIL Open Font License 1.1 (license text kept inside the font file); photo textures from Poly Haven, CC0 */
+@font-face{font-family:"WenKai";src:url("taoist-tex/wenkai.woff2") format("woff2");font-display:swap}
+html,body{margin:0;height:100%;background:#b7d0e2;overflow:hidden;font-family:"WenKai",-apple-system,"PingFang SC",serif}
+canvas{display:block;width:100vw;height:100vh;touch-action:none}
+#hint{position:fixed;left:50%;transform:translateX(-50%);max-width:72vw;top:14px;text-align:center;color:#f2f0e8;background:rgba(30,34,40,.38);border-radius:14px;font-size:12px;line-height:1.5;padding:4px 12px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .8s}
+#hint.gone{opacity:0}
+#cap{position:fixed;left:50%;top:28%;-webkit-transform:translateX(-50%);transform:translateX(-50%);width:-webkit-max-content;width:max-content;max-width:84vw;box-sizing:border-box;text-align:center;color:#fbfaf4;font-size:17px;line-height:1.55;padding:2px 8px;text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 6px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.3);opacity:0;transition:opacity .4s;pointer-events:none;z-index:4}
+#cap.on{opacity:1}
+#cap:empty{display:none}
+#wx{position:fixed;top:112px;right:12px;width:40px;height:40px;border-radius:20px;border:0;background:rgba(255,255,255,.55);font-size:18px;line-height:40px;padding:0;cursor:pointer;z-index:5}
+#zoom{position:fixed;top:160px;right:12px;width:40px;height:40px;border-radius:20px;border:0;background:rgba(255,255,255,.55);font-size:18px;line-height:40px;padding:0;cursor:pointer;z-index:5}
+#acts{position:fixed;left:50%;transform:translateX(-50%);bottom:64px;display:flex;padding:7px 8px;border-radius:24px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:5}
+#acts button{white-space:nowrap;border:0;background:rgba(255,255,255,.75);color:#3a4652;font-size:13px;padding:8px 6px;border-radius:16px;cursor:pointer;font-family:inherit}
+body.night #acts{background:rgba(30,36,50,.5)}
+#qingUI{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(22,26,32,.42);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .4s;z-index:20}
+#qingUI.on{opacity:1;pointer-events:auto}
+.qStage{position:relative}
+#qBowl{transform-origin:120px 178px;cursor:pointer}
+#qBowl.hit{animation:qWob 1.6s ease-out}
+@keyframes qWob{0%{transform:rotate(0)}8%{transform:rotate(-2.2deg)}20%{transform:rotate(1.6deg)}34%{transform:rotate(-1deg)}50%{transform:rotate(.5deg)}70%{transform:rotate(-.2deg)}100%{transform:rotate(0)}}
+#qMallet{transform-origin:240px 140px}
+#qMallet.hit{animation:qSwing .5s ease-out}
+@keyframes qSwing{0%{transform:rotate(0)}30%{transform:rotate(-14deg) translate(-14px,-6px)}60%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+#qDing{position:absolute;left:0;right:0;top:10px;text-align:center;color:#eef0ea;font-size:22px;letter-spacing:.2em;opacity:0;pointer-events:none}
+#qDing.hit{animation:qRise 2.4s ease-out}
+@keyframes qRise{0%{opacity:0;transform:translateY(10px)}15%{opacity:1}100%{opacity:0;transform:translateY(-40px)}}
+#qCount{color:#ebe8de;font-size:14px;letter-spacing:.1em}
+.qCtl{display:flex}
+.qCtl button{border:0;border-radius:18px;padding:9px 16px;background:rgba(255,255,255,.18);color:#eef0ea;font-size:14px;font-family:inherit;cursor:pointer}
+#guaUI{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(22,26,32,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .4s;z-index:20}
+#guaUI.on{opacity:1;pointer-events:auto}
+#wishUI{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(22,26,32,.42);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .4s;z-index:20;color:#eef0ea}
+#wishUI.on{opacity:1;pointer-events:auto}
+#wishUI .wTitle{font-size:20px;letter-spacing:.3em}
+#wishUI .wSub{font-size:13px;opacity:.8;margin-top:8px}
+#wStones{display:flex;flex-wrap:wrap;justify-content:center;width:300px;margin-top:22px}
+#wStones button{width:86px;height:70px;margin:7px;border:0;border-radius:46% 54% 50% 50%/58% 52% 48% 42%;background:radial-gradient(circle at 35% 30%,#eef0ea,#a9b0a6 60%,#7d847b);color:#2b2a26;font-size:17px;letter-spacing:.15em;font-family:inherit;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+#wStones button:nth-child(2){background:radial-gradient(circle at 35% 30%,#f2efe6,#c9c3b2 60%,#9c9686)}
+#wStones button:nth-child(3){background:radial-gradient(circle at 35% 30%,#e4ebe6,#9fb3a8 60%,#6f8579)}
+#wStones button:nth-child(4){background:radial-gradient(circle at 35% 30%,#ecebe8,#b4b2ac 60%,#86847e)}
+#wStones button:nth-child(5){background:radial-gradient(circle at 35% 30%,#e8ece9,#a7b7ae 60%,#7a8b82)}
+#wStones button.mine{background:radial-gradient(circle at 35% 30%,#f3f1ea,#d8d4c8 60%,#aaa597)}
+#wInputRow{margin-top:14px;display:none;align-items:center}
+#wInputRow.on{display:flex}
+#wInput{width:132px;padding:8px 10px;border-radius:14px;border:0;font-size:16px;font-family:inherit;text-align:center;background:#f3f1ea;color:#2b2a26;letter-spacing:.2em}
+#wGo{margin-left:8px;border:0;border-radius:14px;padding:8px 14px;background:#4f6b5e;color:#f3f1ea;font-size:14px;font-family:inherit}
+#wishUI .wClose{margin-top:18px;font-size:13px;opacity:.75}
+
+.gStage{position:relative;width:220px;height:250px;display:flex;justify-content:center;align-items:flex-end}
+#gTube{cursor:pointer;transform-origin:50% 90%}
+#gTube.shake{animation:gShake .45s ease-in-out}
+@keyframes gShake{0%{transform:rotate(0)}20%{transform:rotate(-12deg)}45%{transform:rotate(10deg)}70%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
+#gStick{position:absolute;left:50%;bottom:150px;width:22px;height:120px;margin-left:-11px;background:linear-gradient(90deg,#c9a868,#efd9a6,#c9a868);border:1.5px solid #8a6a3a;border-radius:4px;opacity:0;transform:translateY(40px) rotate(0);transition:all .6s cubic-bezier(.2,.9,.3,1.2);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#gStick.out{opacity:1;transform:translate(70px,40px) rotate(28deg)}
+#gStick{pointer-events:none}
+#gStick.out{pointer-events:auto}
+#gNum{writing-mode:vertical-rl;font-size:13px;color:#3f5a4e;letter-spacing:.2em;font-family:"WenKai","Songti SC","STKaiti",serif}
+#gTip{color:#ebe8de;font-size:14px;letter-spacing:.08em}
+.gCtl{display:flex}
+.gCtl button{border:0;border-radius:18px;padding:9px 16px;background:rgba(255,255,255,.18);color:#eef0ea;font-size:14px;font-family:inherit;cursor:pointer}
+#gCard{position:fixed;left:50%;top:50%;width:84vw;max-width:330px;max-height:80vh;overflow:auto;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:all .45s;background:#f2f0e8;border:1px solid #a3ada4;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.3);padding:22px 20px;text-align:center;color:#2b2a26;z-index:21}
+#gCard.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+#gLines{fill:#2b2a26;display:block;margin:0 auto 10px}
+#gName{font-size:24px;letter-spacing:.15em;font-family:"WenKai","Songti SC","STKaiti",serif}
+#gTri{font-size:12px;color:#4f6b5e;margin:6px 0 12px;letter-spacing:.1em}
+#gJudg{font-size:16px;line-height:1.7;font-family:"WenKai","Songti SC","STKaiti",serif}
+#gImg{font-size:14px;line-height:1.7;color:#4e4e48;margin-top:8px;font-family:"WenKai","Songti SC","STKaiti",serif}
+#gPlain{font-size:14px;line-height:1.7;color:#5c5c55;margin-top:12px;padding-top:10px;border-top:1px dashed #cfd0c6}
+.gSrc{font-size:11px;color:#8a8a80;margin-top:14px}
+#nameChip{position:static;border:0;border-radius:18px;padding:8px 14px;background:rgba(255,255,255,.7);color:#2b2a26;font-size:15px;font-family:"WenKai","Songti SC","STKaiti",serif;letter-spacing:.15em;cursor:pointer}
+#nameUI,#shareUI{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:rgba(22,26,32,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .4s;z-index:22}
+#nameUI.on,#shareUI.on{opacity:1;pointer-events:auto}
+.nmBox{width:82vw;max-width:320px;background:#f2f0e8;border:1px solid #a3ada4;border-radius:8px;padding:26px 22px 20px;text-align:center;color:#2b2a26;box-shadow:0 10px 40px rgba(0,0,0,.3);display:flex;flex-direction:column}
+#nmHead{font-size:13px;color:#4f6b5e;letter-spacing:.2em}
+#nmBig{font-size:56px;font-family:"WenKai","Songti SC","STKaiti",serif;letter-spacing:.1em;margin:4px 0}
+#nmSrc{font-size:13px;color:#5c5c55;line-height:1.6;margin-bottom:6px}
+.nmBox button{border:0;border-radius:18px;padding:10px;font-size:14px;font-family:inherit;cursor:pointer;background:#e6e3d8;color:#2b2a26}
+.nmBox button:disabled{opacity:.5}
+#nmOk{background:#4f6b5e!important;color:#f2f0e8!important}
+#shareUI{flex-direction:column}
+#shareImg{width:78vw;max-width:340px;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.35);-webkit-touch-callout:default}
+.shTip{color:#ebe8de;font-size:13px}
+
+#snd{position:fixed;top:64px;right:12px;width:40px;height:40px;border-radius:20px;border:0;background:rgba(255,255,255,.55);font-size:18px;line-height:40px;padding:0;cursor:pointer;z-index:5}
+#joyBtn{position:fixed;top:208px;right:12px;width:40px;height:40px;border-radius:20px;border:0;background:rgba(255,255,255,.55);font-size:18px;line-height:40px;padding:0;cursor:pointer;z-index:5}
+#joyBtn.on{background:rgba(79,107,94,.82)}
+#joy{position:fixed;right:18px;bottom:124px;width:104px;height:104px;border-radius:52px;box-sizing:border-box;border:1.5px solid rgba(242,240,232,.6);background:rgba(43,42,38,.2);z-index:5;display:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#joy.on{display:block}
+#joyNub{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:22px;background:rgba(79,107,94,.72);border:1px solid rgba(242,240,232,.7);box-sizing:border-box;pointer-events:none}
+body.night #hint{color:#d8dde6}
+body.night #cap{color:#f1eee4;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.6)}
+#card{position:fixed;left:50%;top:50%;width:78vw;max-width:320px;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:all .45s;background:#f2f0e8;border:1px solid #a3ada4;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:26px 22px 22px;text-align:center;color:#2b2a26}
+#card.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+#card .tag{font-size:12px;letter-spacing:.3em;color:#4f6b5e;margin-bottom:14px}
+#card .line{font-size:24px;letter-spacing:.12em;line-height:1.6}
+#card .note{font-size:14px;color:#5c5c55;margin-top:14px;line-height:1.6}
+#card .src{font-size:11px;color:#8a8a80;margin-top:16px}
+#card .cx{position:absolute;top:4px;right:6px;width:40px;height:40px;border:0;background:none;font-size:24px;line-height:40px;color:#7d867f;padding:0;font-family:inherit}
+#card.read{z-index:24}
+#card .ctoc{display:none;position:absolute;top:10px;left:10px;height:28px;padding:0 10px;border:1px solid #a3ada4;border-radius:14px;background:#ebe8de;color:#4f6b5e;font-size:12px;letter-spacing:.1em;font-family:inherit}
+#card.read .ctoc{display:block}
+#ddjToc{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:rgba(22,26,32,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:26}
+#ddjToc.on{opacity:1;pointer-events:auto}
+.dtBox{position:relative;width:88vw;max-width:340px;max-height:94vh;overflow-y:auto;box-sizing:border-box;background:#f2f0e8;border:1px solid #a3ada4;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:22px 14px 14px;color:#2b2a26;text-align:center}
+.dtX{position:absolute;top:4px;right:6px;width:40px;height:40px;border:0;background:none;font-size:24px;line-height:40px;color:#7d867f;padding:0;font-family:inherit}
+.dtTitle{font-size:15px;letter-spacing:.2em;color:#4f6b5e}
+.dtSub{font-size:12px;color:#8a8a80;margin:6px 0 12px;letter-spacing:.08em}
+.dtSub b{font-weight:normal;color:#b0281c;font-size:14px}
+.dtGrid{display:grid;grid-template-columns:repeat(9,1fr);grid-gap:6px 5px}
+.dtGrid button{height:30px;min-width:0;padding:0;border:1px solid #c9ccc1;border-radius:4px;background:#ebe8de;color:#3a3a35;font-size:13px;font-family:inherit}
+.dtGrid button.rd{background:#b0281c;border-color:#9c2a20;color:#f6efe2;border-radius:3px;box-shadow:inset 0 0 0 1.5px #b0281c,inset 0 0 0 2.5px rgba(246,239,226,.6);transform:rotate(-2deg)}
+.dtGrid button.rd:nth-child(3n){transform:rotate(1.5deg)}
+.dtGrid button.rd:nth-child(4n+1){transform:rotate(-.5deg)}
+.dtGrid button.cur{outline:2px solid #4f6b5e;outline-offset:1px}
+.dtTip{margin-top:12px;font-size:12px;color:#8a8a80}
+#shRead{display:none;border:1px solid #ebe8de;border-radius:18px;padding:8px 18px;background:none;color:#f2f0e8;font-size:14px;font-family:inherit}
+#shareUI.ddj #shRead{display:block}
+#card .cnav{display:none;justify-content:space-between;margin-top:16px}
+#card .cnav .cpv{margin-right:12px}
+#card.read .cnav{display:flex}
+#card .cnav button{flex:1;border:1px solid #a3ada4;border-radius:16px;background:#ebe8de;color:#4f6b5e;font-size:13px;padding:8px 0;font-family:inherit;letter-spacing:.08em}
+/* mini-tool Chrome 61 baseline: flex gap -> margins; safe-area only where env() is understood */
+#acts button+button{margin-left:4px}
+#qingUI>*+*,#guaUI>*+*:not(#gCard){margin-top:14px}
+.qCtl button+button,.gCtl button+button{margin-left:10px}
+.nmBox>*+*,#shareUI>*+*{margin-top:10px}
+.nmBox>#nmBig{margin-top:14px}
+#shSave{border:0;border-radius:18px;padding:9px 18px;background:#4f6b5e;color:#f2f0e8;font-size:14px;font-family:inherit;cursor:pointer}
+#shSave:disabled{opacity:.6}
+
+#gSteps{position:absolute;top:84px;left:0;right:0;text-align:center;color:rgba(235,232,222,.45);font-size:13px;letter-spacing:.12em}
+#gSteps span.on{color:#f3f1ea;border-bottom:1.5px solid #c9d6c8;padding-bottom:2px}
+#gSteps span.done{color:rgba(235,232,222,.8)}
+#gSteps i{font-style:normal;margin:0 8px;opacity:.5}
+#gAsk{display:none;flex-direction:column;align-items:center;color:#eef0ea}
+#guaUI.ask #gAsk{display:flex}
+#guaUI.ask .gStage,#guaUI.ask #gTip,#guaUI.ask .gCtl{display:none}
+#gTopics{display:flex;flex-wrap:wrap;justify-content:center;width:290px;margin-top:18px}
+#gTopics button{width:80px;margin:6px;padding:10px 0;border:0;border-radius:16px;background:rgba(243,241,234,.92);color:#2b2a26;font-size:16px;letter-spacing:.2em;font-family:inherit;cursor:pointer}
+#gTopics button.on{background:#4f6b5e;color:#f3f1ea}
+#gSkip{margin-top:16px;border:0;background:none;color:#e6e4dc;font-size:13px;text-decoration:underline;font-family:inherit;cursor:pointer}
+#gAskLine{font-size:13px;line-height:1.6;color:#4f6b5e;margin-top:10px}
+#gAskLine:empty{display:none}
+.gBtns{display:flex;justify-content:center;margin-top:14px}
+.gBtns button{border:0;border-radius:16px;padding:8px 12px;font-size:13px;font-family:inherit;cursor:pointer;background:#e6e3d8;color:#2b2a26}
+.gBtns button+button{margin-left:8px}
+#gSave{background:#4f6b5e;color:#f2f0e8}
+#gTube{touch-action:none;-webkit-user-select:none;user-select:none}
+#xhChip{position:static;margin-top:8px;border:0;border-radius:16px;padding:6px 12px;background:rgba(255,255,255,.62);color:#4f4a3a;font-size:13px;font-family:inherit;letter-spacing:.08em;cursor:pointer}
+#xhPop{position:absolute;top:50px;left:92px;white-space:nowrap;color:#b8742e;font-size:15px;opacity:0;pointer-events:none;text-shadow:0 1px 3px rgba(255,255,255,.8)}
+#xhPop.go{-webkit-animation:xhRise 1.6s ease-out;animation:xhRise 1.6s ease-out}
+@-webkit-keyframes xhRise{0%{opacity:0;-webkit-transform:translateY(8px)}15%{opacity:1}100%{opacity:0;-webkit-transform:translateY(-22px)}}
+@keyframes xhRise{0%{opacity:0;transform:translateY(8px)}15%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+#gdUI{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:rgba(22,26,32,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .4s;z-index:23}
+#gdUI.on{opacity:1;pointer-events:auto}
+.gdBook{width:86vw;max-width:340px;max-height:78vh;display:flex;flex-direction:column;background:#f3efe2;background-image:linear-gradient(90deg,rgba(120,110,80,.05) 0,rgba(120,110,80,0) 6%,rgba(120,110,80,0) 94%,rgba(120,110,80,.06) 100%);border:1px solid #b9b19a;border-left:6px solid #6a4a32;border-radius:4px 8px 8px 4px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:18px 18px 14px;color:#2b2a26}
+.gdHead{text-align:center;border-bottom:1px solid #d6cfba;padding-bottom:10px}
+.gdTitle{font-size:24px;letter-spacing:.3em;color:#3a2e22}
+.gdSub{font-size:12px;color:#7a7466;margin-top:6px}
+#gdTabs{display:flex;justify-content:center;margin:10px 0 6px}
+#gdTabs button{border:0;background:none;font-family:inherit;font-size:14px;color:#8a8270;padding:4px 14px;cursor:pointer;letter-spacing:.15em}
+#gdTabs button.on{color:#3a2e22;border-bottom:2px solid #8a3a2a}
+#gdList{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;min-height:120px}
+.gdRow{display:flex;align-items:center;padding:7px 4px;border-bottom:1px dashed #ddd5c0;font-size:14px}
+.gdRow .r{width:34px;color:#8a3a2a;text-align:center}
+.gdRow .n{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 6px}
+.gdRow .s{color:#5c5547;white-space:nowrap}
+.gdRow.sample{opacity:.55}
+.gdNote{text-align:center;color:#8a8270;font-size:13px;padding:18px 6px;line-height:1.7}
+#gdMine{border-top:1px solid #d6cfba;margin-top:8px;padding-top:9px;font-size:14px;text-align:center;color:#3a2e22;line-height:1.6}
+#gdClose{margin-top:10px;align-self:center;border:0;border-radius:16px;padding:8px 22px;background:#4f6b5e;color:#f3efe2;font-size:14px;font-family:inherit;cursor:pointer}
+
+#teaUI{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(22,26,32,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .4s;z-index:20;color:#eef0ea}
+#teaUI.on{opacity:1;pointer-events:auto}
+#teaUI .tTitle{font-size:20px;letter-spacing:.3em}
+#teaUI .tSub{font-size:13px;opacity:.8;margin-top:8px}
+#tList{display:flex;flex-direction:column;align-items:stretch;width:220px;margin-top:20px}
+#tList button{display:flex;align-items:center;border:0;border-radius:18px;padding:10px 16px;background:rgba(243,241,234,.94);color:#2b2a26;font-size:16px;letter-spacing:.15em;font-family:inherit;cursor:pointer}
+#tList button+button{margin-top:10px}
+#tList button i{display:inline-block;width:18px;height:18px;border-radius:9px;margin-right:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+#teaUI .tClose{margin-top:18px;font-size:13px;opacity:.75}
+
+#jiaoStage{display:none;flex-direction:column;align-items:center;color:#eef0ea}
+#guaUI.jiao #jiaoStage{display:flex}
+#guaUI.jiao .gStage,#guaUI.jiao #gTip,#guaUI.jiao .gCtl,#guaUI.jiao #gAsk{display:none}
+#gSteps span.hide,#gSteps i.hide{display:none}
+.jAsk{font-size:13px;margin-top:8px;color:#cfe0d4}
+.jAsk:empty{display:none}
+.jCtl{display:flex;margin-top:18px}
+.jCtl button{border:0;border-radius:18px;padding:9px 18px;background:rgba(255,255,255,.18);color:#eef0ea;font-size:14px;font-family:inherit;cursor:pointer}
+.jCtl button+button{margin-left:10px}
+#tapHint{position:fixed;left:50%;top:40%;-webkit-transform:translateX(-50%);transform:translateX(-50%);color:#fbfaf4;font-size:14px;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 6px rgba(0,0,0,.5);opacity:0;transition:opacity .3s;pointer-events:none;z-index:4}
+#tapHint.on{opacity:1}
+.zStage{position:relative;width:220px;height:220px;display:flex;justify-content:center;align-items:flex-end}
+#zTube{cursor:pointer;transform-origin:50% 90%;touch-action:none;-webkit-user-select:none;user-select:none}
+#zTube.shake{animation:gShake .45s ease-in-out}
+#zStick{position:absolute;left:50%;bottom:120px;width:26px;height:110px;margin-left:-13px;background:linear-gradient(90deg,#c9a868,#efd9a6,#c9a868);border:1.5px solid #8a6a3a;border-radius:4px;opacity:0;transform:translateY(40px);transition:all .6s cubic-bezier(.2,.9,.3,1.2);display:flex;align-items:center;justify-content:center;pointer-events:none}
+#zStick.out{opacity:1;transform:translate(66px,36px) rotate(24deg);pointer-events:auto;cursor:pointer}
+#zChar{font-size:22px;color:#8a2a1e;font-family:"WenKai","Songti SC","STKaiti",serif}
+#zTip{margin-top:10px;font-size:14px;letter-spacing:.08em}
+#zResult{display:none;flex-direction:column;align-items:center;margin-top:4px;text-align:center}
+#zResult.on{display:flex}
+.zBig{font-size:56px;color:#f6efe6;font-family:"WenKai","Songti SC","STKaiti",serif;line-height:1.2}
+.zMean{font-size:17px;margin-top:6px;letter-spacing:.1em}
+.kCard{display:flex;flex-direction:column;align-items:center;width:290px;border:1px solid rgba(243,241,234,.35);border-radius:16px;padding:14px 10px 12px;background:rgba(243,241,234,.12);color:#f3f1ea;font-family:inherit;cursor:pointer}
+.kTitle,.kTitle2{font-size:22px;letter-spacing:.3em}
+.kSub,.kSub2{font-size:13px;opacity:.85;margin-top:6px;letter-spacing:.05em}
+.kSmall{display:inline-block;margin-top:10px;font-size:14px;letter-spacing:.15em;color:#2b2a26;background:rgba(243,241,234,.92);border-radius:14px;padding:5px 14px}
+.kDiv{position:relative;width:290px;text-align:center;margin:20px 0 14px;font-size:12px;color:rgba(235,232,222,.7)}
+.kDiv:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid rgba(235,232,222,.3)}
+.kDiv span{position:relative;padding:0 10px;background:rgba(40,44,50,.0)}
+.kDiv span{background:transparent;text-shadow:0 0 6px rgba(20,24,30,.9)}
+#gAsk{color:#eef0ea}
+#gAskLine .gAskLab{display:inline-block;font-size:11px;letter-spacing:.15em;color:#f2f0e8;background:#4f6b5e;border-radius:10px;padding:2px 10px;margin-bottom:6px}
+#gAskLine{font-size:14px;color:#3f5a4e}
+#tlCol{position:fixed;top:64px;left:12px;z-index:6;display:flex;flex-direction:column;align-items:flex-start}
+
+#treeUI{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:rgba(22,26,32,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .4s;z-index:21}
+#treeUI.on{opacity:1;pointer-events:auto}
+.tBox{width:84vw;max-width:330px;background:#f3efe2;border:1px solid #b9b19a;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:20px 18px 16px;color:#2b2a26;display:flex;flex-direction:column;align-items:center}
+.tTitle2{font-size:22px;letter-spacing:.3em;color:#7a2418}
+.tSub2{font-size:13px;color:#6f6858;margin-top:6px}
+.tField{position:relative;width:100%;margin-top:14px}
+#tInput{width:100%;box-sizing:border-box;padding:10px 46px 10px 12px;border-radius:10px;border:1px solid #cfc6ae;background:#fffdf6;font-size:16px;font-family:inherit;color:#2b2a26}
+#tCount{position:absolute;right:10px;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);font-size:12px;color:#9a9282}
+.tPost{display:flex;align-items:center;align-self:flex-start;margin-top:12px;font-size:14px;color:#3a3a32}
+.tPost input{width:18px;height:18px;margin:0 8px 0 0}
+.tPost.off{color:#aaa395}
+.tNote{align-self:flex-start;font-size:12px;color:#8a8270;margin-top:4px;line-height:1.5}
+.tNote:empty{display:none}
+.tBtns{display:flex;margin-top:16px}
+.tBtns button{border:0;border-radius:16px;padding:9px 20px;font-size:14px;font-family:inherit;cursor:pointer;background:#e6e3d8;color:#2b2a26}
+.tBtns button+button{margin-left:10px}
+#tHang{background:#a8261c;color:#f8efe4}
+.kCoin{margin-top:2px}
+#coinStage{display:none;flex-direction:column;align-items:center;color:#eef0ea}
+#guaUI.coinmode #coinStage{display:flex}
+#guaUI.coinmode .gStage,#guaUI.coinmode #gTip,#guaUI.coinmode .gCtl,#guaUI.coinmode #gAsk,#guaUI.coinmode #jiaoStage{display:none}
+#cTopics{display:flex;flex-wrap:wrap;justify-content:center;width:300px}
+#cTopics button{margin:4px;padding:6px 12px;border:0;border-radius:14px;background:rgba(243,241,234,.88);color:#2b2a26;font-size:13px;letter-spacing:.1em;font-family:inherit;cursor:pointer}
+#cTopics button.on{background:#4f6b5e;color:#f3f1ea}
+#cTopics.locked button{opacity:.55}
+#cTopics.locked button.on{opacity:1}
+.cHint{font-size:13px;opacity:.85;margin-top:10px}
+.cRow{display:flex;justify-content:center;margin-top:18px;height:84px;-webkit-perspective:600px;perspective:600px}
+.coin{width:72px;height:72px;margin:0 8px}
+.coin svg{display:block;width:72px;height:72px}
+.cRes{font-size:15px;margin-top:8px;height:22px;letter-spacing:.1em}
+#cLines{display:flex;flex-direction:column-reverse;align-items:center;margin-top:10px;min-height:120px}
+.cl{display:flex;align-items:center;height:20px}
+.cl .bar{width:120px;height:9px;display:flex;justify-content:space-between}
+.cl .bar i{display:block;height:9px;background:#f3efe2;border-radius:2px}
+.cl .mk{width:22px;text-align:center;font-size:13px;color:#f0c35a;margin-left:8px}
+.cl .no{width:46px;font-size:11px;opacity:.7;text-align:right;margin-right:8px}
+#gBian{font-size:13px;line-height:1.6;color:#5c5547;margin-top:10px;padding-top:8px;border-top:1px dashed #cfd0c6}
+#gBian:empty{display:none}
+#gBian b{color:#2b2a26;font-weight:normal;font-size:16px;letter-spacing:.1em}
+.cl.fresh{-webkit-animation:clIn .6s ease-out;animation:clIn .6s ease-out}
+@-webkit-keyframes clIn{0%{opacity:0;-webkit-transform:translateY(-10px)}100%{opacity:1;-webkit-transform:none}}
+@keyframes clIn{0%{opacity:0;transform:translateY(-10px)}100%{opacity:1;transform:none}}
+.coin{cursor:pointer}
+
+.tDraw{display:flex;align-items:flex-end;margin-top:12px}
+#tCanvas{width:128px;height:256px;border-radius:10px 10px 6px 6px;box-shadow:0 3px 10px rgba(60,40,20,.35);touch-action:none;background:#d8b383}
+.tTools{display:flex;flex-direction:column;margin-left:14px}
+.tTools button{border:0;border-radius:14px;padding:7px 12px;margin-top:8px;font-size:13px;font-family:inherit;background:#e6e3d8;color:#2b2a26;cursor:pointer}
+.tTools .pen{padding:6px;width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:#efe9d8}
+.tTools .pen i{display:block;width:22px;height:22px;border-radius:11px}
+.tTools .pen.on{box-shadow:0 0 0 2px #4f6b5e}
+#tagView{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(22,26,32,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:22;color:#eef0ea}
+#tagView.on{opacity:1;pointer-events:auto}
+#tagImg{width:46vw;max-width:200px;border-radius:12px 12px 8px 8px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#tagText{margin-top:14px;font-size:17px;letter-spacing:.1em;max-width:80vw;text-align:center}
+#tagText:empty{display:none}
+.tvClose,.wcClose{margin-top:14px;font-size:13px;opacity:.75}
+#wishChoose{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:rgba(22,26,32,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:21;color:#eef0ea}
+#wishChoose.on{opacity:1;pointer-events:auto}
+.wcBox{display:flex;flex-direction:column;align-items:center}
+.wcTitle{font-size:22px;letter-spacing:.3em;margin-bottom:8px}
+.wcCard{display:flex;flex-direction:column;align-items:center;width:270px;margin-top:12px;border:1px solid rgba(243,241,234,.35);border-radius:16px;padding:14px 10px;background:rgba(243,241,234,.12);color:#f3f1ea;font-family:inherit;cursor:pointer}
+.wcT{font-size:20px;letter-spacing:.25em}
+.wcS{font-size:13px;opacity:.85;margin-top:6px}
+#wellUI{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:rgba(22,26,32,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:21}
+#wellUI.on{opacity:1;pointer-events:auto}
+#wellUI .tTitle2{color:#4f6b5e}
+#wlInput{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid #cfc6ae;background:#fffdf6;font-size:16px;font-family:inherit;color:#2b2a26}
+.wlCount{font-size:12px;color:#8a8270;margin-top:10px}
+.wlCount:empty{display:none}
+#wlToss{background:#b48a42;color:#fffaf0}
+#xhCard{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:rgba(22,26,32,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:22}
+#xhCard.on{opacity:1;pointer-events:auto}
+.xhBox{width:82vw;max-width:320px;background:#f3efe2;border:1px solid #b9b19a;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:20px 18px 14px;color:#2b2a26;display:flex;flex-direction:column;align-items:center}
+.xhBox .tvClose{color:#8a8270}
+.xhTitle{font-size:22px;letter-spacing:.3em;color:#b8742e}
+.xhBody{font-size:15px;line-height:1.9;color:#3a3a32;margin-top:12px;text-align:center;letter-spacing:.05em}
+#xhChip.blink{-webkit-animation:xhBlink 1.2s ease-in-out 3;animation:xhBlink 1.2s ease-in-out 3}
+@-webkit-keyframes xhBlink{50%{background:rgba(255,236,190,.95);box-shadow:0 0 0 3px rgba(240,195,90,.6)}}
+@keyframes xhBlink{50%{background:rgba(255,236,190,.95);box-shadow:0 0 0 3px rgba(240,195,90,.6)}}
+#fudePop{position:fixed;left:0;top:0;z-index:7;pointer-events:none;color:#f6d77a;font-size:26px;letter-spacing:.12em;white-space:nowrap;text-shadow:0 0 8px rgba(255,190,80,.9),0 1px 2px rgba(80,40,0,.9);opacity:0;-webkit-transform:translate(-50%,0);transform:translate(-50%,0)}
+#fudePop.go{-webkit-animation:fudeUp 2.4s ease-out forwards;animation:fudeUp 2.4s ease-out forwards}
+@-webkit-keyframes fudeUp{0%{opacity:0;-webkit-transform:translate(-50%,10px) scale(.8)}15%{opacity:1;-webkit-transform:translate(-50%,-10px) scale(1.1)}70%{opacity:1}100%{opacity:0;-webkit-transform:translate(-50%,-110px) scale(1)}}
+@keyframes fudeUp{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}15%{opacity:1;transform:translate(-50%,-10px) scale(1.1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-110px) scale(1)}}
+.gdRow.bump .s,#gdMine.bump{-webkit-animation:gdBump .9s ease-out;animation:gdBump .9s ease-out}
+@-webkit-keyframes gdBump{30%{color:#c9902a;-webkit-transform:scale(1.18)}}
+@keyframes gdBump{30%{color:#c9902a;transform:scale(1.18)}}
+#gdMine{display:block}
+/* short phones: the chooser and the coins stay on one screen */
+@media (max-height: 720px) {
+.kCard{padding:10px 10px 9px}
+.kTitle,.kTitle2{font-size:19px}
+.kSub,.kSub2{font-size:12px;margin-top:4px}
+.kSmall{margin-top:7px;font-size:13px;padding:4px 12px}
+.kDiv{margin:12px 0 9px}
+#gTopics{margin-top:10px}
+#gTopics button{padding:7px 0;margin:4px}
+.cRow{margin-top:10px;height:76px}
+.coin,.coin svg{width:64px;height:64px}
+#cLines{min-height:100px}
+}
+/* safe-area offsets last, so they always win over the base positions above (11-11: 香火 chip had lost its offset) */
+@supports (top: env(safe-area-inset-top)) {
+#hint{top:calc(14px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)))}
+#cap{top:calc(28% + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)))}
+#wx{top:calc(112px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)))}
+#zoom{top:calc(160px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)))}
+#acts{bottom:calc(64px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))}
+#joyBtn{top:calc(208px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)))}
+#joy{bottom:calc(124px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))}
+#tlCol{top:calc(64px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)))}
+#gSteps{top:calc(84px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)))}
+#snd{top:calc(64px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)))}
+}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hint">点地面走过去 · 拖动转头 · 🗺 看整座山</div>
+<div id="cap"></div><div id="tapHint">走不过去</div>
+<button id="snd" aria-label="声音">🔊</button>
+<button id="wx" aria-label="下雨">🌧</button>
+<button id="zoom" aria-label="全景">🗺</button>
+<button id="joyBtn" aria-label="摇杆">🕹</button>
+<div id="joy"><div id="joyNub"></div></div>
+<div id="qingUI"><div class="qStage">
+<svg viewBox="0 0 260 220" width="260" height="220" aria-label="铜磬">
+<defs>
+<radialGradient id="gBronze" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#e9c47a"/><stop offset=".45" stop-color="#b8863c"/><stop offset="1" stop-color="#5e3d17"/></radialGradient>
+<linearGradient id="gRim" x1="0" x2="1"><stop offset="0" stop-color="#8a6128"/><stop offset=".5" stop-color="#f3d896"/><stop offset="1" stop-color="#8a6128"/></linearGradient>
+<radialGradient id="gCush" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#c0453a"/><stop offset="1" stop-color="#6e1f19"/></radialGradient>
+<linearGradient id="gWood" x1="0" x2="1"><stop offset="0" stop-color="#7a4b28"/><stop offset=".5" stop-color="#b07a48"/><stop offset="1" stop-color="#6a3f20"/></linearGradient>
+</defs>
+<ellipse cx="120" cy="186" rx="96" ry="22" fill="url(#gCush)"/>
+<ellipse cx="120" cy="180" rx="86" ry="15" fill="#d85a4c" opacity=".35"/>
+<g id="qBowl">
+<path d="M42 92 Q44 176 120 178 Q196 176 198 92 Z" fill="url(#gBronze)"/>
+<ellipse cx="120" cy="92" rx="78" ry="18" fill="#3b2610"/>
+<ellipse cx="120" cy="92" rx="78" ry="18" fill="none" stroke="url(#gRim)" stroke-width="5"/>
+<path d="M60 112 Q70 160 112 168" stroke="#fff3cf" stroke-width="5" fill="none" opacity=".35" stroke-linecap="round"/>
+</g>
+<g id="qMallet"><rect x="196" y="150" width="62" height="9" rx="4.5" fill="url(#gWood)" transform="rotate(-28 200 154)"/><ellipse cx="200" cy="154" rx="13" ry="11" fill="#5b3a1e"/></g>
+</svg>
+<div id="qDing"></div></div>
+<div id="qCount">点铜磬，敲一下</div>
+<div class="qCtl"><button id="qAuto">▷ 自动敲</button><button id="qClose">✕</button></div></div>
+<div id="guaUI"><div id="gSteps"><span data-s="0">默念</span><i>—</i><span data-s="1">摇签</span><i>—</i><span data-s="2">落签</span><i>—</i><span data-s="3">读签</span></div>
+<div id="gAsk"><button id="gJiao" class="kCard"><span class="kTitle">问可否</span><span class="kSub">遇事不决，摇签速问可否行事</span><span class="kSmall">三支签：可 · 缓 · 止</span></button><div class="kDiv"><span>或者求一支详签</span></div><div class="kTitle2">求签解卦</div><div class="kSub2">默念所问之事，摇签得一卦</div><div id="gTopics"><button data-t="财运">财运</button><button data-t="事业">事业</button><button data-t="健康">健康</button><button data-t="感情">感情</button><button data-t="学业">学业</button><button data-t="出行">出行</button></div><button id="gSkip">不选，直接摇签</button><div class="kDiv"><span>或者亲手起一卦</span></div><button id="gCoin" class="kCard kCoin"><span class="kTitle">铜钱起卦</span><span class="kSub">三枚铜钱掷六次，自下而上成卦</span></button></div>
+<div id="coinStage"><div id="cTopics"><button data-t="财运">财运</button><button data-t="事业">事业</button><button data-t="健康">健康</button><button data-t="感情">感情</button><button data-t="学业">学业</button><button data-t="出行">出行</button></div><div class="cHint" id="cHint">先选所问之事（可不选），再掷铜钱</div><div class="cRow"><div class="coin" id="c0"></div><div class="coin" id="c1"></div><div class="coin" id="c2"></div></div><div class="cRes" id="cRes"></div><div id="cLines"></div><div class="jCtl"><button id="cToss">掷铜钱（1/6）</button><button id="cClose">收起</button></div></div>
+<div id="jiaoStage"><div class="zStage"><svg id="zTube" viewBox="0 0 160 240" width="120" height="180" aria-label="字签筒"><defs><linearGradient id="zBam" x1="0" x2="1"><stop offset="0" stop-color="#7d5a2c"/><stop offset=".45" stop-color="#c79a55"/><stop offset="1" stop-color="#6e4c22"/></linearGradient></defs><g fill="#d9c08a" stroke="#8a6a3a" stroke-width="1.5"><rect x="58" y="12" width="10" height="88" rx="3" transform="rotate(-7 63 100)"/><rect x="75" y="4" width="10" height="96" rx="3"/><rect x="92" y="14" width="10" height="86" rx="3" transform="rotate(8 97 100)"/></g><path d="M44 70 L116 70 L111 226 Q80 236 49 226 Z" fill="url(#zBam)"/><ellipse cx="80" cy="70" rx="36" ry="8" fill="#5a3e1c"/><ellipse cx="80" cy="70" rx="36" ry="8" fill="none" stroke="#e1bf7c" stroke-width="3"/><rect x="47" y="128" width="66" height="6" fill="#5a3e1c" opacity=".55"/><text x="80" y="176" text-anchor="middle" font-size="24" fill="#3a2410" font-family="serif">问</text></svg><div id="zStick"><span id="zChar">可</span></div></div><div id="zTip">心里想着那件事，点住签筒摇一摇</div><div id="zResult"><div class="zBig" id="zBig"></div><div class="zMean" id="zMean"></div><div class="jAsk" id="zAsk"></div></div><div class="jCtl"><button id="zAgain">再问一次</button><button id="jClose">收起</button></div></div>
+<div class="gStage">
+<svg id="gTube" viewBox="0 0 160 240" width="150" height="225" aria-label="签筒">
+<defs><linearGradient id="gBam" x1="0" x2="1"><stop offset="0" stop-color="#7d5a2c"/><stop offset=".45" stop-color="#c79a55"/><stop offset="1" stop-color="#6e4c22"/></linearGradient></defs>
+<g fill="#d9c08a" stroke="#8a6a3a" stroke-width="1.5"><rect x="52" y="10" width="9" height="90" rx="3" transform="rotate(-8 56 100)"/><rect x="66" y="4" width="9" height="96" rx="3"/><rect x="80" y="8" width="9" height="92" rx="3" transform="rotate(5 84 100)"/><rect x="93" y="14" width="9" height="86" rx="3" transform="rotate(10 97 100)"/><rect x="72" y="20" width="9" height="80" rx="3" transform="rotate(-3 76 100)"/></g>
+<path d="M40 70 L120 70 L114 226 Q80 236 46 226 Z" fill="url(#gBam)"/>
+<ellipse cx="80" cy="70" rx="40" ry="9" fill="#5a3e1c"/><ellipse cx="80" cy="70" rx="40" ry="9" fill="none" stroke="#e1bf7c" stroke-width="3"/>
+<rect x="42" y="120" width="76" height="6" fill="#5a3e1c" opacity=".55"/><rect x="45" y="180" width="70" height="6" fill="#5a3e1c" opacity=".55"/>
+<text x="80" y="160" text-anchor="middle" font-size="22" fill="#3a2410" font-family="serif">易</text>
+</svg>
+<div id="gStick"><div id="gNum">第一签</div></div>
+</div>
+<div id="gTip">心里想着一件事，点签筒摇一摇</div>
+<div class="gCtl"><button id="gAgain">再求一签</button><button id="gClose">✕</button></div>
+<div id="gCard"><svg id="gLines" viewBox="0 0 80 90" width="80" height="90"></svg><div id="gName"></div><div id="gTri"></div><div id="gJudg"></div><div id="gImg"></div><div id="gPlain"></div><div id="gBian"></div><div id="gAskLine"></div><div class="gSrc">《周易》原文 · 白话为大意</div><div class="gBtns"><button id="gSave">生成签卡</button><button id="gAgain2">再求一签</button><button id="gDone">收起</button></div></div>
+</div>
+<div id="tlCol"><button id="nameChip">……</button><button id="xhChip">香火 0</button><div id="xhPop"></div></div>
+<div id="gdUI"><div class="gdBook"><div class="gdHead"><div class="gdTitle">功 德 簿</div><div class="gdSub" id="gdSub">香火攒下，投进功德箱，便记在这里</div></div><div id="gdTabs"><button data-p="day" class="on">今日</button><button data-p="week">本周</button><button data-p="all">总</button></div><div id="gdList"></div><div id="gdMine"></div><button id="gdClose">合上</button></div></div>
+<div id="nameUI"><div class="nmBox"><div id="nmHead">进 门 领 道 号</div><div id="nmBig"></div><div id="nmSrc"></div>
+<button id="nmAgain">换一个</button><button id="nmCard">生成分享卡</button><button id="nmOk">就叫这个，进山门</button></div></div>
+<div id="shareUI"><img id="shareImg" alt="道号分享卡"><button id="shSave">保存到相册</button><button id="shRead">读这一章 ›</button><div class="shTip">点空白处收起</div></div>
+<div id="wishUI"><div class="wTitle">许 一 个 愿</div><div class="wSub">挑一块石头，投进井里</div><div id="wStones"><button data-w="平安">平安</button><button data-w="顺遂">顺遂</button><button data-w="好眠">好眠</button><button data-w="相逢">相逢</button><button data-w="自在">自在</button><button data-w="" class="mine">自己写</button></div><div id="wInputRow"><input id="wInput" maxlength="4" placeholder="四个字以内"><button id="wGo">投石</button></div><div class="wClose">点空白处收起</div></div>
+<div id="teaUI"><div class="tTitle">喝 哪 一 种 茶</div><div class="tSub">石桌上几只茶罐，挑一样</div><div id="tList"><button data-t="0"><i style="background:#b9c46a"></i>明前绿茶</button><button data-t="1"><i style="background:#e4cf8c"></i>白茶</button><button data-t="2"><i style="background:#b0622a"></i>武夷岩茶</button><button data-t="3"><i style="background:#5e2c16"></i>熟普洱</button><button data-t="4"><i style="background:#d9b04c"></i>桂花茶</button></div><div class="tClose">点空白处收起</div></div>
+<div id="treeUI"><div class="tBox"><div class="tTitle2">许 愿 树</div><div class="tSub2">在木牌上画一画、写一句，系上红绳挂到树上</div><div class="tDraw"><canvas id="tCanvas" width="256" height="512"></canvas><div class="tTools"><button class="pen on" data-c="#b0281c" aria-label="朱红"><i style="background:#b0281c"></i></button><button class="pen" data-c="#1d1a17" aria-label="墨黑"><i style="background:#1d1a17"></i></button><button id="tUndo">撤销</button><button id="tClear">清空</button></div></div><div class="tField"><input id="tInput" maxlength="20" placeholder="写一句（可不写，二十字以内）"><span id="tCount">0/20</span></div><label class="tPost" id="tPostRow"><input type="checkbox" id="tPost"><span>同时发到评论区</span></label><div class="tNote" id="tPostNote"></div><div class="tBtns"><button id="tHang">挂上去</button><button id="tCancel">收起</button></div></div></div>
+<div id="xhCard"><div class="xhBox"><div class="xhTitle">香 火</div><div class="xhBody">观里做些小事，就会攒下香火。<br>正殿里，有个地方用得上它。</div><div class="tvClose">点空白处收起</div></div></div>
+<div id="fudePop"></div>
+<div id="tagView"><img id="tagImg" alt="木牌"><div id="tagText"></div><div class="tvClose">点空白处收起</div></div>
+<div id="wishChoose"><div class="wcBox"><div class="wcTitle">许 愿</div><button class="wcCard" id="wcWell"><span class="wcT">许愿井</span><span class="wcS">默念心愿，抛一枚铜钱入井</span></button><button class="wcCard" id="wcTree"><span class="wcT">许愿树</span><span class="wcS">画一块木牌，系上红绳挂到树上</span></button><div class="wcClose">点空白处收起</div></div></div>
+<div id="wellUI"><div class="tBox"><div class="tTitle2">许 愿 井</div><div class="tSub2">默念心愿，抛一枚铜钱入井</div><div class="tField"><input id="wlInput" maxlength="20" placeholder="写一句（可不写）"></div><div class="wlCount" id="wlCount"></div><div class="tBtns"><button id="wlToss">抛铜钱</button><button id="wlCancel">收起</button></div></div></div>
+<div id="acts"><button data-a="gong">拱手</button><button data-a="sit">打坐</button><button data-a="qing">敲磬</button><button data-a="tea">喝茶</button><button data-a="lots">抽签</button><button data-a="read">读经</button><button data-a="wish">许愿</button><button data-a="incense">上香</button></div>
+<div id="ddjToc"><div class="dtBox"><button class="dtX" aria-label="收起">×</button><div class="dtTitle">道 德 经 · 目 录</div><div class="dtSub" id="dtSub">已读 0 / 81</div><div class="dtGrid" id="dtGrid"></div><div class="dtTip">读过的章盖朱印 · 点一章去读</div></div></div>
+<div id="card"><button class="cx" aria-label="收起">×</button><button class="ctoc">目录</button><div class="tag">抽 签</div><div class="line"></div><div class="note"></div><div class="src">《道德经》 · 点一下收起</div><div class="cnav"><button class="cpv">‹ 上一章</button><button class="cnx">下一章 ›</button></div></div>
+<script src="./three.min.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
